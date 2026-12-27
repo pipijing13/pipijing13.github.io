@@ -1,365 +1,462 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="google-site-verification" content="ryX7l-rc6tQWJlRxY_RqgbBQ-XOk1E-Br3ceSoDjk2M" />
-    <title>Yu Sun</title>
-    <style>
-        body {
-            font-family: 'Times New Roman', serif;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 0;
-            line-height: 1.6;
-            color: #333;
-            background-color: #fff;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google-site-verification" content="ryX7l-rc6tQWJlRxY_RqgbBQ-XOk1E-Br3ceSoDjk2M" />
+  <title>Yu Sun · George Mason University</title>
+  <meta name="description" content="Yu Sun is a Ph.D. student in Computer Science at George Mason University, working on the reliability and fault tolerance of large language model inference.">
+  <link rel="canonical" href="https://pipijing13.github.io/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
-        .navigation {
-            background: #f8f9fa;
-            padding: 15px 20px;
-            margin-bottom: 30px;
-            text-align: center;
-            border-bottom: 1px solid #dee2e6;
-        }
+  <!-- Link previews (Slack, Twitter/X, WeChat, etc.) -->
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Yu Sun">
+  <meta property="og:description" content="Ph.D. student at George Mason University working on reliable and fault-tolerant LLM inference.">
+  <meta property="og:url" content="https://pipijing13.github.io/">
+  <meta property="og:image" content="https://pipijing13.github.io/images/yu_sun.jpg">
+  <meta name="twitter:card" content="summary">
 
-        .nav-links {
-            display: flex;
-            justify-content: center;
-            gap: 30px;
-            flex-wrap: wrap;
-        }
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Yu Sun",
+    "jobTitle": "Ph.D. Student",
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "George Mason University" },
+    "url": "https://pipijing13.github.io/",
+    "image": "https://pipijing13.github.io/images/yu_sun.jpg",
+    "sameAs": [
+      "https://scholar.google.com/citations?user=2h1_I5IAAAAJ",
+      "https://github.com/pipijing13",
+      "https://www.linkedin.com/in/yu-sun-58a423257/"
+    ]
+  }
+  </script>
 
-        .nav-links a {
-            color: #333;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 1.1em;
-            padding: 8px 15px;
-            border-radius: 5px;
-            transition: all 0.3s ease;
-        }
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
 
-        .nav-links a:hover {
-            background: #e9ecef;
-            color: #0066cc;
-        }
+  <style>
+    /* ---------- Colors & fonts (edit here to restyle the whole page) ---------- */
+    :root {
+      --bg: #ffffff;
+      --surface: #f5f7f6;
+      --text: #1d2125;
+      --muted: #5c6670;
+      --faint: #858f99;
+      --line: #e4e7ea;
+      --accent: #00653a;          /* Mason green */
+      --accent-soft: #e6f2eb;
+      --maxw: 820px;
+      --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+      --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color-scheme: light dark;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #101315;
+        --surface: #171b1e;
+        --text: #e3e6e9;
+        --muted: #a2acb5;
+        --faint: #7b858f;
+        --line: #272d32;
+        --accent: #5fd09a;
+        --accent-soft: #163024;
+      }
+    }
 
-        .main-content {
-            padding: 0 20px;
-        }
+    /* ---------- Base ---------- */
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 16.5px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+    .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
+    .icon { width: 16px; height: 16px; flex: none; fill: currentColor; }
+    .icon.stroke { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-        .header {
-            display: flex;
-            align-items: center;
-            gap: 30px;
-            margin-bottom: 40px;
-        }
+    /* ---------- Top navigation ---------- */
+    .nav {
+      position: sticky; top: 0; z-index: 10;
+      background: var(--bg);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      -webkit-backdrop-filter: saturate(1.5) blur(10px);
+      backdrop-filter: saturate(1.5) blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav .wrap { height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { font-family: var(--serif); font-weight: 600; font-size: 1.15rem; color: var(--text); white-space: nowrap; }
+    .brand:hover { text-decoration: none; }
+    .nav-links { display: flex; gap: 2px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a { color: var(--muted); font-size: .92rem; padding: 6px 10px; border-radius: 6px; white-space: nowrap; }
+    .nav-links a:hover { color: var(--text); background: var(--surface); text-decoration: none; }
 
-        .header-left {
-            flex: 1;
-        }
+    /* ---------- Header: photo + name ---------- */
+    .hero { display: grid; grid-template-columns: 184px 1fr; gap: 40px; align-items: center; padding: 56px 0 8px; }
+    .photo {
+      width: 184px; height: 184px; border-radius: 50%; object-fit: cover; display: block;
+      box-shadow: 0 0 0 1px var(--line), 0 8px 28px rgba(0, 0, 0, .08);
+    }
+    .name { font-family: var(--serif); font-size: 2.7rem; font-weight: 600; line-height: 1.1; letter-spacing: -.01em; margin: 0 0 8px; }
+    .role { margin: 0; color: var(--muted); font-size: 1.05rem; }
+    .contact { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+    .contact a, .contact span {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px;
+      color: var(--text); font-size: .88rem; line-height: 1.5;
+    }
+    .contact a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .contact span { color: var(--muted); }
 
-        .header-right {
-            flex: 1;
-        }
+    /* ---------- Sections ---------- */
+    section { padding: 26px 0; scroll-margin-top: 64px; }
+    h2 {
+      font-family: var(--serif); font-size: 1.45rem; font-weight: 600; margin: 0 0 14px;
+      display: flex; align-items: center; gap: 14px; scroll-margin-top: 72px;
+    }
+    h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+    h3 { font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); margin: 26px 0 14px; }
+    .bio p { margin: 0 0 14px; }
+    .bio a { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent); text-underline-offset: 3px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; padding: 0; list-style: none; }
+    .tags li { font-size: .85rem; padding: 3px 11px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 500; }
 
-        .name {
-            font-size: 2.5em;
-            font-weight: bold;
-            color: #000;
-            margin-bottom: 10px;
-        }
+    /* ---------- News & dated lists ---------- */
+    .dated { list-style: none; padding: 0; margin: 0; }
+    .dated li { display: grid; grid-template-columns: 84px 1fr; gap: 14px; padding: 6px 0; }
+    .dated time, .dated .year { color: var(--faint); font-size: .9rem; font-variant-numeric: tabular-nums; padding-top: 1px; }
+    .dated.short li { grid-template-columns: 46px 1fr; }
 
-        .section {
-            margin-bottom: 40px;
-        }
+    /* ---------- Publications ---------- */
+    .pubs { list-style: none; padding: 0; margin: 0; display: grid; gap: 24px; }
+    .pub { display: grid; grid-template-columns: 100px 1fr; gap: 18px; }
+    .venue {
+      align-self: start; margin-top: 2px; text-align: center; white-space: nowrap;
+      font-size: .76rem; font-weight: 600; letter-spacing: .02em;
+      color: var(--accent); background: var(--accent-soft); border-radius: 6px; padding: 3px 6px;
+    }
+    .pub-title { font-weight: 600; line-height: 1.45; }
+    .pub-authors, .pub-where { color: var(--muted); font-size: .93rem; margin-top: 2px; }
+    .pub-authors b { color: var(--text); font-weight: 600; }
+    .pub-where { font-style: italic; }
+    .pub-note { font-size: .93rem; margin-top: 6px; }
+    .pub-links { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px; margin-top: 9px; }
+    .pub-links a, .pub-links summary {
+      display: inline-block; font-size: .78rem; font-weight: 500; line-height: 1.6;
+      padding: 1px 10px; border: 1px solid var(--line); border-radius: 6px;
+      color: var(--muted); cursor: pointer; list-style: none; user-select: none;
+    }
+    .pub-links a:hover, .pub-links summary:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; }
+    .pub-links summary { width: fit-content; }
+    .pub-links summary::-webkit-details-marker { display: none; }
+    .pub-links details { display: flex; flex-direction: column; align-items: flex-start; }
+    .pub-links details[open] { flex-basis: 100%; }
+    .pub-links details[open] summary { color: var(--accent); border-color: var(--accent); }
+    .pub-links pre {
+      align-self: stretch; margin: 8px 0 0; padding: 12px 14px; overflow-x: auto;
+      font: .76rem/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 8px; color: var(--text);
+    }
+    .footnote { color: var(--faint); font-size: .85rem; margin: 16px 0 0; }
 
-        .section-title {
-            font-size: 1.3em;
-            font-weight: bold;
-            color: #000;
-            margin-bottom: 15px;
-            border-bottom: 1px solid #ccc;
-            padding-bottom: 5px;
-        }
+    /* ---------- Awards / Service side by side ---------- */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0 44px; }
+    .two-col > div { scroll-margin-top: 64px; }
 
-        .section-content {
-            font-size: 1em;
-            text-align: justify;
-        }
+    /* ---------- Footer ---------- */
+    footer { border-top: 1px solid var(--line); margin-top: 26px; padding: 22px 0 44px; color: var(--faint); font-size: .85rem; }
+    footer .wrap { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
+    .visitor-map { width: 200px; height: 150px; overflow: hidden; border-radius: 8px; }
 
-        .research-list {
-            margin-left: 20px;
-        }
-
-        .research-list li {
-            margin-bottom: 5px;
-        }
-
-        .publication {
-            margin-bottom: 15px;
-            text-align: justify;
-        }
-
-        .publication-venue {
-            font-weight: bold;
-            color: #000;
-        }
-
-        .publication-title {
-            font-style: italic;
-        }
-
-        .publication-authors {
-            color: #333;
-        }
-
-        .publication-details {
-            color: #666;
-        }
-
-        a {
-            color: #0066cc;
-            text-decoration: none;
-        }
-
-        a:hover {
-            text-decoration: underline;
-        }
-
-        .contact-info {
-            margin-top: 10px;
-        }
-
-        .contact-info a {
-            color: #0066cc;
-        }
-
-        .photo-placeholder {
-            width: 200px;
-            height: 250px;
-            background-color: #f0f0f0;
-            border: 1px solid #ccc;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #999;
-            font-size: 14px;
-            margin-bottom: 20px;
-        }
-
-        .news-item {
-            margin-bottom: 10px;
-            padding: 5px 0;
-        }
-
-        .news-date {
-            font-weight: bold;
-            color: #666;
-        }
-
-        .award-item {
-            margin-bottom: 10px;
-        }
-
-        .title {
-            font-size: 1.2em;
-            color: #666;
-            margin-bottom: 20px;
-        }
-
-        .contact-section {
-            margin-top: 0px;
-        }
-
-        .contact-section h3 {
-            display: none;
-        }
-
-        .contact-item {
-            margin-bottom: 8px;
-        }
-
-        .contact-links {
-            margin-top: 10px;
-        }
-
-        .contact-links strong {
-            display: inline;
-            margin-right: 8px;
-        }
-
-        @media (max-width: 768px) {
-            .header {
-                flex-direction: column;
-                text-align: center;
-            }
-            
-            .nav-links {
-                gap: 15px;
-            }
-            
-            .nav-links a {
-                font-size: 1em;
-                padding: 6px 12px;
-            }
-        }
-    </style>
+    /* ---------- Phones & small tablets ---------- */
+    @media (max-width: 720px) {
+      .two-col { grid-template-columns: 1fr; }
+      .two-col > div + div { margin-top: 26px; }
+    }
+    @media (max-width: 640px) {
+      body { font-size: 16px; }
+      .brand { display: none; }
+      .nav .wrap { justify-content: center; padding: 0 10px; }
+      .nav-links a { padding: 6px 8px; font-size: .88rem; }
+      .nav-links a[href="#about"] { display: none; }
+      .hero { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 18px; padding-top: 32px; }
+      .photo { width: 148px; height: 148px; }
+      .name { font-size: 2.2rem; }
+      .contact { justify-content: center; }
+      .pub { grid-template-columns: 1fr; gap: 6px; }
+      .venue { justify-self: start; }
+      .dated li { grid-template-columns: 74px 1fr; gap: 10px; }
+      .dated.short li { grid-template-columns: 42px 1fr; }
+    }
+  </style>
 </head>
 <body>
-    <div class="navigation">
-        <div class="nav-links">
-            <a href="#about">About</a>
-            <a href="#research">Research</a>
-            <a href="#news">News</a>
-            <a href="#publications">Publications</a>
-            <a href="#awards">Awards</a>
-        </div>
+
+  <!-- Icon set (used via <use href="#i-...">) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M3 6.5l9 6.5 9-6.5"/></symbol>
+    <symbol id="i-scholar" viewBox="0 0 24 24"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></symbol>
+    <symbol id="i-github" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></symbol>
+    <symbol id="i-cv" viewBox="0 0 24 24"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z"/><path d="M14 2.5V8h5.5M8.5 13h7M8.5 17h7"/></symbol>
+  </svg>
+
+  <nav class="nav" aria-label="Main">
+    <div class="wrap">
+      <a class="brand" href="#about">Yu Sun</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#news">News</a>
+        <a href="#publications">Publications</a>
+        <a href="#awards">Awards</a>
+        <a href="#service">Service</a>
+        <a href="CV.pdf">CV</a>
+      </div>
     </div>
+  </nav>
 
-    <div class="main-content">
-        <div class="header">
-            <div class="header-left">
-                <h1 class="name">Yu Sun</h1>
-                <p class="title">PhD Student, Computer Science</p>
-                <div class="photo-placeholder">
-                    <img src="photo3.jpeg" alt="Yu Sun" style="width:200px;height:250px;">
-                </div>
-            </div>
-            <div class="header-right">
-                <div class="contact-section">
-                    <h3>Contact</h3>
-                    <div class="contact-item">
-                        <strong>Email:</strong> ysun23 AT gmu.edu</a>
-                    </div>
-                    <div class="contact-item">
-                        <strong>Affiliation:</strong> George Mason University
-                    </div>
-                    <div class="contact-links">
-                        <strong>Links:</strong>
-                        <a href="https://scholar.google.com/citations?user=2h1_I5IAAAAJ&hl=en">Google Scholar</a> | 
-                        <a href="https://github.com/pipijing13">GitHub</a> | 
-                        <a href="https://www.linkedin.com/in/yu-sun-58a423257/">LinkedIn</a> | 
-                        <a href="CV.pdf">CV</a>
-                    </div>
-                </div>
-            </div>
+  <main class="wrap">
+
+    <!-- ===================== ABOUT ===================== -->
+    <section id="about" style="padding-top:0">
+      <header class="hero">
+        <img class="photo" src="images/yu_sun.jpg" alt="Photo of Yu Sun" width="184" height="184">
+        <div>
+          <h1 class="name">Yu Sun</h1>
+          <p class="role">Ph.D. Student, Computer Science<br>George Mason University</p>
+          <ul class="contact">
+            <li><span title="Email"><svg class="icon stroke"><use href="#i-mail"/></svg>ysun23 [at] gmu.edu</span></li>
+            <li><a href="https://scholar.google.com/citations?user=2h1_I5IAAAAJ&amp;hl=en"><svg class="icon"><use href="#i-scholar"/></svg>Google Scholar</a></li>
+            <li><a href="https://github.com/pipijing13"><svg class="icon"><use href="#i-github"/></svg>GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/yu-sun-58a423257/"><svg class="icon"><use href="#i-linkedin"/></svg>LinkedIn</a></li>
+            <li><a href="CV.pdf"><svg class="icon stroke"><use href="#i-cv"/></svg>CV</a></li>
+          </ul>
         </div>
+      </header>
 
-    <div class="section">
-        <h2 class="section-title" id="about">About</h2>
-        <div class="section-content">
-            I am currently pursuing a Ph.D. in the Department of Computer Science at George Mason University. I am under the supervision of <a href="https://lishanyang.github.io/">Dr. Lishan Yang</a>. Prior to my enrollment at George Mason University, I completed my Master of Science in Electronic Information at the University of Science and Technology of China (USTC) in 2023, under the supervision of <a href="http://staff.ustc.edu.cn/~zsmith/index.html/">Dr. Kaiqin Chu</a>. Before that, I conpleted my Bachelor of Sciences in Horticulture at Zhejiang University in 2020.
-        </div>
+      <div class="bio" style="margin-top:32px">
+        <p>
+          I am a Ph.D. student in the Department of Computer Science at George Mason University,
+          advised by <a href="https://lishanyang.github.io/">Dr. Lishan Yang</a>.
+          My research focuses on the reliability and security of large language model (LLM) inference
+          under hardware faults: how bit flips in model weights and activations propagate into silent
+          errors, how they can be exploited to break model safety, and how to tolerate them online with
+          low overhead.
+        </p>
+        <p>
+          Before joining Mason, I received my M.S. in Electronic Information from the University of
+          Science and Technology of China (USTC) in 2023, advised by
+          <a href="http://staff.ustc.edu.cn/~zsmith/">Dr. Kaiqin Chu</a>,
+          and my B.S. in Horticulture from Zhejiang University in 2020.
+        </p>
+        <ul class="tags" aria-label="Research interests">
+          <li>GPU Reliability</li>
+          <li>Fault Tolerance</li>
+          <li>Large Language Models</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== NEWS (newest first) ===================== -->
+    <section id="news">
+      <h2>News</h2>
+      <ul class="dated">
+        <li><time datetime="2025-07">Jul 2025</time><span>Our paper on the end-to-end resilience of LLM inference was accepted to <b>SC '25</b>!</span></li>
+        <li><time datetime="2025-06">Jun 2025</time><span>Attended <b>SIGMETRICS '25</b> with a student travel grant.</span></li>
+        <li><time datetime="2025-04">Apr 2025</time><span>FT2 was accepted to <b>HPDC '25</b>!</span></li>
+        <li><time datetime="2024-11">Nov 2024</time><span>Attended <b>SC '24</b> as a student volunteer.</span></li>
+        <li><time datetime="2023-11">Nov 2023</time><span>Attended <b>SC '23</b>.</span></li>
+        <li><time datetime="2023-08">Aug 2023</time><span>Started my Ph.D. at George Mason University.</span></li>
+      </ul>
+    </section>
+
+    <!-- ===================== PUBLICATIONS ===================== -->
+    <section id="publications">
+      <h2>Publications</h2>
+
+      <h3 style="margin-top:6px">LLM Reliability &amp; Security</h3>
+      <ul class="pubs">
+
+        <li class="pub">
+          <span class="venue">SC '25</span>
+          <div>
+            <div class="pub-title">Demystifying the Resilience of Large Language Model Inference: An End-to-End Perspective</div>
+            <div class="pub-authors"><b>Yu Sun</b>, Zachary Coalson, Shiyang Chen, Hang Liu, Zhao Zhang, Sanghyun Hong, Bo Fang, Lishan Yang</div>
+            <div class="pub-where">International Conference for High Performance Computing, Networking, Storage, and Analysis (SC '25)</div>
+            <div class="pub-note">A fault-injection study of how bit flips in model weights and neuron outputs affect LLM inference, across models and decoding strategies.</div>
+            <div class="pub-links">
+              <a href="https://doi.org/10.1145/3712285.3759803">Paper</a>
+              <a href="https://github.com/pipijing13/sc25-LLM-reliability-assessment">Code</a>
+              <details><summary>BibTeX</summary><pre>@inproceedings{sun2025demystifying,
+  title     = {Demystifying the Resilience of Large Language Model Inference:
+               An End-to-End Perspective},
+  author    = {Sun, Yu and Coalson, Zachary and Chen, Shiyang and Liu, Hang and
+               Zhang, Zhao and Hong, Sanghyun and Fang, Bo and Yang, Lishan},
+  booktitle = {Proceedings of the International Conference for High Performance
+               Computing, Networking, Storage and Analysis (SC '25)},
+  pages     = {1127--1144},
+  year      = {2025},
+  publisher = {ACM},
+  doi       = {10.1145/3712285.3759803}
+}</pre></details>
+            </div>
+          </div>
+        </li>
+
+        <li class="pub">
+          <span class="venue">HPDC '25</span>
+          <div>
+            <div class="pub-title">FT2: First-Token-Inspired Online Fault Tolerance on Critical Layers for Generative Large Language Models</div>
+            <div class="pub-authors"><b>Yu Sun</b>, Zhu Zhu, Cherish Mulpuru, Roberto Gioiosa, Zhao Zhang, Bo Fang, Lishan Yang</div>
+            <div class="pub-where">34th International Symposium on High-Performance Parallel and Distributed Computing (HPDC '25)</div>
+            <div class="pub-note">Uses value bounds profiled from the first generated token to protect critical layers during the rest of generation, reducing silent data corruptions (SDCs) by 92.92% at 3.42% overhead.</div>
+            <div class="pub-links">
+              <a href="ft2.pdf">PDF</a>
+              <a href="https://doi.org/10.1145/3731545.3731570">DOI</a>
+              <a href="https://github.com/pipijing13/FT2-LLM-inference-protection">Code</a>
+              <details><summary>BibTeX</summary><pre>@inproceedings{sun2025ft2,
+  title     = {{FT2}: First-Token-Inspired Online Fault Tolerance on Critical
+               Layers for Generative Large Language Models},
+  author    = {Sun, Yu and Zhu, Zhu and Mulpuru, Cherish and Gioiosa, Roberto and
+               Zhang, Zhao and Fang, Bo and Yang, Lishan},
+  booktitle = {Proceedings of the 34th International Symposium on
+               High-Performance Parallel and Distributed Computing (HPDC '25)},
+  year      = {2025},
+  publisher = {ACM},
+  doi       = {10.1145/3731545.3731570}
+}</pre></details>
+            </div>
+          </div>
+        </li>
+
+        <li class="pub">
+          <span class="venue">arXiv</span>
+          <div>
+            <div class="pub-title">PrisonBreak: Jailbreaking Large Language Models with at Most Twenty-Five Targeted Bit-flips</div>
+            <div class="pub-authors">Zachary Coalson, Jeonghyun Woo, Chris S. Lin, Joyce Qu, <b>Yu Sun</b>, Shiyang Chen, Lishan Yang, Gururaj Saileshwar, Prashant Nair, Bo Fang, Sanghyun Hong</div>
+            <div class="pub-where">arXiv preprint arXiv:2412.07192</div>
+            <div class="pub-note">Shows that flipping 5&ndash;25 bits in model weights can jailbreak safety-aligned LLMs, including an end-to-end Rowhammer exploit on a GDDR6 GPU.</div>
+            <div class="pub-links">
+              <a href="https://arxiv.org/abs/2412.07192">arXiv</a>
+              <details><summary>BibTeX</summary><pre>@article{coalson2024prisonbreak,
+  title   = {{PrisonBreak}: Jailbreaking Large Language Models with at Most
+             Twenty-Five Targeted Bit-flips},
+  author  = {Coalson, Zachary and Woo, Jeonghyun and Lin, Chris S. and Qu, Joyce and
+             Sun, Yu and Chen, Shiyang and Yang, Lishan and Saileshwar, Gururaj and
+             Nair, Prashant and Fang, Bo and Hong, Sanghyun},
+  journal = {arXiv preprint arXiv:2412.07192},
+  year    = {2024}
+}</pre></details>
+            </div>
+          </div>
+        </li>
+      </ul>
+
+      <h3>Earlier Work: Biophotonics (M.S.)</h3>
+      <ul class="pubs">
+
+        <li class="pub">
+          <span class="venue">JSTQE '23</span>
+          <div>
+            <div class="pub-title">Quantification of Intra Embryonic Motions Through Label Free and Fast Imaging of Yolk Granules</div>
+            <div class="pub-authors"><b>Yu Sun</b>, Ruijie Shi, Xiangyang Chen, Jingde Fang, Zachary J. Smith, Kaiqin Chu</div>
+            <div class="pub-where">IEEE Journal of Selected Topics in Quantum Electronics, 29(4): Biophotonics, pp. 1&ndash;8, 2023</div>
+            <div class="pub-links">
+              <a href="https://doi.org/10.1109/JSTQE.2023.3237585">DOI</a>
+              <details><summary>BibTeX</summary><pre>@article{sun2023quantification,
+  title   = {Quantification of Intra Embryonic Motions Through Label Free and
+             Fast Imaging of Yolk Granules},
+  author  = {Sun, Yu and Shi, Ruijie and Chen, Xiangyang and Fang, Jingde and
+             Smith, Zachary J. and Chu, Kaiqin},
+  journal = {IEEE Journal of Selected Topics in Quantum Electronics},
+  volume  = {29},
+  number  = {4},
+  pages   = {1--8},
+  year    = {2023},
+  doi     = {10.1109/JSTQE.2023.3237585}
+}</pre></details>
+            </div>
+          </div>
+        </li>
+
+        <li class="pub">
+          <span class="venue">Front. Phys.</span>
+          <div>
+            <div class="pub-title">Asymmetrical Illumination Enables Lipid Droplets Segmentation in <i>Caenorhabditis elegans</i> Using Epi-Illumination Dark Field Microscopy</div>
+            <div class="pub-authors">Ruijie Shi*, <b>Yu Sun*</b>, Jingde Fang, Xiangyang Chen, Zachary J. Smith, Kaiqin Chu</div>
+            <div class="pub-where">Frontiers in Physics, 10:894797, 2022</div>
+            <div class="pub-links">
+              <a href="https://doi.org/10.3389/fphy.2022.894797">DOI</a>
+              <details><summary>BibTeX</summary><pre>@article{shi2022asymmetrical,
+  title   = {Asymmetrical Illumination Enables Lipid Droplets Segmentation in
+             {Caenorhabditis elegans} Using Epi-Illumination Dark Field Microscopy},
+  author  = {Shi, Ruijie and Sun, Yu and Fang, Jingde and Chen, Xiangyang and
+             Smith, Zachary J. and Chu, Kaiqin},
+  journal = {Frontiers in Physics},
+  volume  = {10},
+  pages   = {894797},
+  year    = {2022},
+  doi     = {10.3389/fphy.2022.894797}
+}</pre></details>
+            </div>
+          </div>
+        </li>
+      </ul>
+      <p class="footnote">* Equal contribution.</p>
+    </section>
+
+    <!-- ===================== AWARDS & SERVICE ===================== -->
+    <section class="two-col">
+      <div id="awards">
+        <h2>Awards</h2>
+        <ul class="dated short">
+          <li><span class="year">2025</span><span>Student Travel Grant, ACM SIGMETRICS '25</span></li>
+          <li><span class="year">2024</span><span>Student Volunteer Travel Grant, SC '24</span></li>
+          <li><span class="year">2024</span><span>Student Travel Grant, MUG '24</span></li>
+        </ul>
+      </div>
+      <div id="service">
+        <h2>Service</h2>
+        <ul class="dated short">
+          <li><span class="year">2026</span><span>Shadow PC Member, SIGMETRICS '26</span></li>
+          <li><span class="year">2025</span><span>Artifact Evaluation Committee, PPoPP '26</span></li>
+          <li><span class="year">2025</span><span>PC Member, DSN '25 Artifact Track</span></li>
+          <li><span class="year">2025</span><span>Journal Reviewer, ACM <i>Performance Evaluation</i></span></li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div>&copy; <span id="year">2026</span> Yu Sun &middot; Last updated <span id="updated">December 2026</span></div>
+      <div class="visitor-map" aria-label="Visitor map">
+        <script type="text/javascript" id="clustrmaps" src="//clustrmaps.com/map_v2.js?d=CnTZjd-0w_vJ6mI8sGTMGBKvqKgCVK7ueYkXK31GZJc&cl=ffffff&w=a"></script>
+      </div>
     </div>
+  </footer>
 
-    <div class="section">
-        <h2 class="section-title" id="research">Research</h2>
-        <div class="section-content">
-            <ul class="research-list">
-                <li>GPU Reliability</li>
-                <li>Fault Tolerance</li>
-                <li>Large Language Models</li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="section">
-        <h2 class="section-title" id="news">News</h2>
-        <div class="section-content">
-            <div class="news-item">
-                <span class="news-date">[07/2025]</span> - Paper accepted to SC '25!
-            </div>
-            <div class="news-item">
-                <span class="news-date">[06/2025]</span> - Attend Sigmetrics '25!
-            </div>
-            <div class="news-item">
-                <span class="news-date">[04/2025]</span> - Paper accepted to HPDC '25!
-            </div>
-             <div class="news-item">
-                <span class="news-date">[11/2024]</span> - Attend SC '24!
-            </div>
-            <div class="news-item">
-                <span class="news-date">[11/2023]</span> - Attend SC '23!
-            </div>
-            <div class="news-item">
-                <span class="news-date">[08/2023]</span> - Started PhD at George Mason University.
-            </div>
-        </div>
-    </div>
-
-    <div class="section">
-        <h2 class="section-title" id="publications">Publications</h2>
-        <div class="section-content">
-            <div class="publication">
-                <span class="publication-venue">(SC'25)</span> 
-                <span class="publication-authors"><strong>Yu Sun</strong>, Zachary Coalson, Shiyang Chen, Hang Liu, Zhao Zhang, Sanghyun Hong, Bo Fang and Lishan Yang.</span><br>
-                <span class="publication-title">"Demystifying the Resilience of Large Language Models: An End-to-End Perspective."</span><br>
-                <span class="publication-details">In the International Conference for High-Performance Computing, Networking, Storage, and Analysis (SC25), to appear.</span>
-                <a href="#">[PDF]</a> <a href="https://github.com/pipijing13/sc25-LLM-reliability-assessment">[Code]</a>
-            </div>
-
-            <div class="publication">
-                <span class="publication-venue">(HPDC'25)</span> 
-                <span class="publication-authors"><strong>Yu Sun</strong>, Zhu Zhu, Cherish Mulpuru, Roberto Gioiosa, Zhao Zhang, Bo Fang and Lishan Yang.</span><br>
-                <span class="publication-title">"FT2: First-Token-Inspired Online Fault Tolerance on Critical Layers for Generative Large Language Models."</span><br>
-                <span class="publication-details">In the 34th International Symposium on High-Performance Parallel and Distributed Computing (HPDC '25), to appear.</span>
-                <a href="ft2.pdf">[PDF]</a> <a href="https://github.com/pipijing13/FT2-LLM-inference-protection">[Code]</a>
-            </div>
-
-            <div class="publication">
-                <span class="publication-authors"><strong>Yu Sun</strong>, Ruijie Shi, Xiangyang Chen, Jingde Fang, Zachary Smith and Kaiqin Chu.</span><br>
-                <span class="publication-title">"Quantification of Intra Embryonic Motions Through Label Free and Fast Imaging of Yolk Granules."</span><br>
-                <span class="publication-details">IEEE Journal of Selected Topics in Quantum Electronics, vol. 29, no. 4: Biophotonics, pp. 1-8, July-Aug. 2023.</span>
-            </div>
-
-            <div class="publication">
-                <span class="publication-authors">Ruijie Shi*, <strong>Yu Sun*</strong>, Jingde Fang, Xiangyang Chen, Zachary Smith and Kaiqin Chu.</span><br>
-                <span class="publication-title">"Asymmetrical Illumination Enables Lipid Droplets Segmentation in Caenorhabditis elegans Using Epi-Illumination Dark Field Microscopy."</span><br>
-                <span class="publication-details">Front. Phys. 10:894797, 2022.</span>
-            </div>
-        </div>
-    </div>
-
-    <div class="section">
-        <h2 class="section-title" id="awards">Awards</h2>
-        <div class="section-content">
-            <div class="award-item">
-                <span class="award-year">[2025]</span> - [Student Travel Grant for Sigmetrics '25]
-            </div>
-            <div class="award-item">
-                <span class="award-year">[2024]</span> - [Student Volunteer Travel Grant for SC '24]
-            </div>
-            <div class="award-item">
-                <span class="award-year">[2024]</span> - [Student Travel Grant for MUG '24]
-            </div>
-        </div>
-    </div>
-
-    <div class="section">
-        <h2 class="section-title" id="service">Services</h2>
-        <div class="section-content">
-            <div class="service-item">
-                <span class="service-year">[2025]</span> - [Journal Reviewing ACM <i>Performance Evaluation</i>]
-            </div>
-            <div class="service-item">
-                <span class="service-year">[2025]</span> - [PC member of DSN ‘25 - Artifact Track]
-            </div>
-            <div class="service-item">
-                <span class="service-year">[2025]</span> - [PC member of PPoPP ‘26 - Artifact Evaluation]
-            </div>
-            <div class="service-item">
-                <span class="service-year">[2026]</span> - [Shadow PC member of SIGMETRICS ‘26]
-            </div>
-        </div>
-    </div>
-
-    <div>
-    <div style="width: 200px; height: 150px; overflow: hidden;">    
-    <script type="text/javascript" id="clustrmaps" src="//clustrmaps.com/map_v2.js?d=CnTZjd-0w_vJ6mI8sGTMGBKvqKgCVK7ueYkXK31GZJc&cl=ffffff&w=a"></script>
-    </div>
-    
+  <script>
+    // Fill in the year and the "last updated" date automatically.
+    document.getElementById('year').textContent = new Date().getFullYear();
+    var lm = new Date(document.lastModified);
+    if (!isNaN(lm)) {
+      document.getElementById('updated').textContent =
+        lm.toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
+    }
+  </script>
 </body>
 </html>
