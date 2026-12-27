@@ -186,20 +186,8 @@
     .timeline li:first-child > span::before { background: var(--gold); border-color: #e0a800; animation: ping-gold 2.4s ease-out infinite; }
 
     /* ---- Publications ---- */
-    .filter { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; margin: 0 0 6px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-soft); }
-    .filter button {
-      border: 0; background: transparent; color: var(--muted); cursor: pointer;
-      font: 500 .85rem/1.4 var(--sans); padding: 6px 12px; border-radius: 8px;
-      transition: background-color .2s, color .2s, box-shadow .2s;
-    }
-    .filter button:hover { color: var(--text); }
-    .filter button.on { background: var(--card); color: var(--text); box-shadow: var(--shadow); }
-    .pub-group { animation: rise .45s ease both; }
-    .pub-group[hidden] { display: none; }
-    h3 { display: flex; align-items: center; gap: 8px; margin: 26px 0 12px; font-size: .76rem; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--faint); }
-    h3 .n { font-size: .7rem; letter-spacing: 0; padding: 1px 7px; border-radius: 999px; background: var(--bg-soft); border: 1px solid var(--line); color: var(--muted); }
     .pubs { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
-    .pub { display: grid; grid-template-columns: 96px 1fr; gap: 18px; padding: 16px 18px; }
+    .pub { display: grid; grid-template-columns: 112px 1fr; gap: 18px; padding: 16px 18px; }
     .venue {
       align-self: start; margin-top: 2px; text-align: center; white-space: nowrap;
       font-size: .75rem; font-weight: 600; letter-spacing: .02em; padding: 4px 6px; border-radius: 7px;
@@ -246,7 +234,6 @@
     .foot-links { display: flex; gap: 8px; margin-top: 10px; }
     .foot-links a { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; border: 1px solid rgba(255, 255, 255, .28); background: rgba(255, 255, 255, .08); color: #fff; transition: border-color .2s; }
     .foot-links a:hover { border-color: rgba(255, 255, 255, .7); }
-    .visitor-map { margin: 10px 0 0; }
     .to-top {
       position: fixed; right: 20px; bottom: 20px; z-index: 30; width: 42px; height: 42px; display: grid; place-items: center; cursor: pointer;
       border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--text); box-shadow: var(--shadow-hover);
@@ -379,7 +366,7 @@
       <h2 class="sec-title"><span class="chip"><svg class="icon stroke"><use href="#i-bell"/></svg></span>News</h2>
       <ul class="dated timeline">
         <li><time datetime="2026-12">Dec 2026</time><span>PrisonBreak was accepted to <b>ICLR&nbsp;'27</b>!</span></li>
-        <li><time datetime="2026-09">Sep 2026</time><span>DiscoFI was accepted to <b>ACM SIGMETRICS</b> (POMACS)!</span></li>
+        <li><time datetime="2026-09">Sep 2026</time><span>DiscoFI was accepted to <b>ACM SIGMETRICS&nbsp;'27</b>!</span></li>
         <li><time datetime="2026-04">Apr 2026</time><span>Our paper on performance variability in GPU clusters was accepted to <b>IEEE&nbsp;TPDS</b>!</span></li>
         <li><time datetime="2025-07">Jul 2025</time><span>Our paper on the end-to-end resilience of LLM inference was accepted to <b>SC&nbsp;'25</b>!</span></li>
         <li><time datetime="2025-06">Jun 2025</time><span>Attended <b>SIGMETRICS&nbsp;'25</b> with a student travel grant.</span></li>
@@ -393,16 +380,7 @@
     <!-- ===================== PUBLICATIONS ===================== -->
     <section id="publications">
       <h2 class="sec-title"><span class="chip"><svg class="icon stroke"><use href="#i-book"/></svg></span>Publications</h2>
-      <div class="filter" role="group" aria-label="Filter publications">
-        <button type="button" class="on" aria-pressed="true" data-f="all">All</button>
-        <button type="button" aria-pressed="false" data-f="first">First-author</button>
-        <button type="button" aria-pressed="false" data-f="co">Co-authored</button>
-        <button type="button" aria-pressed="false" data-f="ms">M.S. work</button>
-      </div>
-
-      <div class="pub-group" data-group="first">
-        <h3>First-Author Papers <span class="n">2</span></h3>
-        <ul class="pubs">
+      <ul class="pubs">
           <li class="card pub reveal" style="--h:210">
             <span class="venue">SC&nbsp;'25</span>
             <div>
@@ -429,7 +407,7 @@
             </div>
           </li>
 
-          <li class="card pub reveal" style="--h:265; --d:1">
+          <li class="card pub reveal" style="--h:265">
             <span class="venue">HPDC&nbsp;'25</span>
             <div>
               <div class="pub-title"><a href="ft2.pdf">FT2: First-Token-Inspired Online Fault Tolerance on Critical Layers for Generative Large Language Models</a></div>
@@ -454,12 +432,7 @@
               </div>
             </div>
           </li>
-        </ul>
-      </div>
 
-      <div class="pub-group" data-group="co">
-        <h3>Co-Authored Papers <span class="n">3</span></h3>
-        <ul class="pubs">
           <li class="card pub reveal" style="--h:18">
             <span class="venue">ICLR&nbsp;'27</span>
             <div>
@@ -482,12 +455,12 @@
             </div>
           </li>
 
-          <li class="card pub reveal" style="--h:172; --d:1">
-            <span class="venue">POMACS&nbsp;'26</span>
+          <li class="card pub reveal" style="--h:172">
+            <span class="venue">SIGMETRICS&nbsp;'27</span>
             <div>
               <div class="pub-title"><a href="https://doi.org/10.1145/3857365">DiscoFI: Discovering Safety-Critical Faults of Autonomous Driving Systems through Two-Phase Fault Injection</a></div>
               <div class="pub-authors">Daehyun Lee, <b>Yu Sun</b>, Yiyang Lu, Anna Schmedding, Homa Alemzadeh, Evgenia Smirni, Lishan Yang</div>
-              <div class="pub-where">Proceedings of the ACM on Measurement and Analysis of Computing Systems (POMACS / SIGMETRICS), 10(3), 2026</div>
+              <div class="pub-where">ACM SIGMETRICS 2027</div>
               <div class="pub-note">A two-phase fault-injection framework that uses open-loop trajectory error to prioritize fault sites, then confirms them in closed-loop simulation to find safety-critical hardware faults in autonomous driving systems.</div>
               <div class="pub-links">
                 <a href="https://doi.org/10.1145/3857365">DOI</a>
@@ -507,8 +480,8 @@
             </div>
           </li>
 
-          <li class="card pub reveal" style="--h:232; --d:2">
-            <span class="venue">TPDS&nbsp;'26</span>
+          <li class="card pub reveal" style="--h:232">
+            <span class="venue">TPDS</span>
             <div>
               <div class="pub-title"><a href="https://doi.org/10.1109/TPDS.2026.3684387">Quantifying Performance Variability in GPU Clusters</a></div>
               <div class="pub-authors">Michael Mogilevsky, Hazem Zaky, <b>Yu Sun</b>, Mingkai Zheng, Lishan Yang, Zhao Zhang</div>
@@ -530,14 +503,9 @@
               </div>
             </div>
           </li>
-        </ul>
-      </div>
 
-      <div class="pub-group" data-group="ms">
-        <h3>Earlier Work: Biomedical Image Processing (M.S.) <span class="n">2</span></h3>
-        <ul class="pubs">
           <li class="card pub reveal" style="--h:335">
-            <span class="venue">JSTQE&nbsp;'23</span>
+            <span class="venue">JSTQE</span>
             <div>
               <div class="pub-title"><a href="https://doi.org/10.1109/JSTQE.2023.3237585">Quantification of Intra Embryonic Motions Through Label Free and Fast Imaging of Yolk Granules</a></div>
               <div class="pub-authors"><b>Yu Sun</b>, Ruijie Shi, Xiangyang Chen, Jingde Fang, Zachary J. Smith, Kaiqin Chu</div>
@@ -560,7 +528,7 @@
             </div>
           </li>
 
-          <li class="card pub reveal" style="--h:40; --d:1">
+          <li class="card pub reveal" style="--h:40">
             <span class="venue">Front.&nbsp;Phys.</span>
             <div>
               <div class="pub-title"><a href="https://doi.org/10.3389/fphy.2022.894797">Asymmetrical Illumination Enables Lipid Droplets Segmentation in <i>Caenorhabditis elegans</i> Using Epi-Illumination Dark Field Microscopy</a></div>
@@ -582,9 +550,8 @@
               </div>
             </div>
           </li>
-        </ul>
-        <p class="footnote">* Equal contribution.</p>
-      </div>
+      </ul>
+      <p class="footnote">* Equal contribution.</p>
     </section>
 
     <!-- ===================== AWARDS & SERVICE ===================== -->
@@ -608,14 +575,15 @@
       </div>
     </section>
 
-    <!-- ===================== VISITOR MAP (ClustrMaps, same embed as the old page) ===================== -->
-    <div class="visitor-map">
-      <div style="width: 200px; height: 150px; overflow: hidden;">
-        <script type="text/javascript" id="clustrmaps" src="//clustrmaps.com/map_v2.js?d=CnTZjd-0w_vJ6mI8sGTMGBKvqKgCVK7ueYkXK31GZJc&cl=ffffff&w=a"></script>
-      </div>
-    </div>
 
   </main>
+
+  <!-- Visitor map: the original ClustrMaps snippet from the old page, unchanged -->
+  <div class="wrap">
+    <div style="width: 200px; height: 150px; overflow: hidden;">    
+    <script type="text/javascript" id="clustrmaps" src="//clustrmaps.com/map_v2.js?d=CnTZjd-0w_vJ6mI8sGTMGBKvqKgCVK7ueYkXK31GZJc&cl=ffffff&w=a"></script>
+    </div>
+  </div>
 
   <footer>
     <div class="wrap">
@@ -684,20 +652,6 @@
           setTimeout(function () { k = (k + 1) % words.length; rot.textContent = words[k]; rot.classList.remove('out'); }, 350);
         }, 2800);
       }
-
-      // ---- publication filter ----
-      var tabs = document.querySelectorAll('.filter button'), groups = document.querySelectorAll('.pub-group');
-      tabs.forEach(function (b) {
-        b.addEventListener('click', function () {
-          tabs.forEach(function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
-          groups.forEach(function (g) {
-            var show = b.dataset.f === 'all' || g.dataset.group === b.dataset.f;
-            g.hidden = !show;
-            if (show) g.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in', 'done'); });
-          });
-          onScroll();
-        });
-      });
 
       // ---- click the email button to copy the address ----
       var mail = document.getElementById('email'), toast = document.getElementById('toast');
