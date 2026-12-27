@@ -34,272 +34,501 @@
   }
   </script>
 
+  <!-- Pick the colour theme before the page paints (saved choice, else the system setting). -->
+  <script>
+    (function () {
+      var d = document.documentElement, t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      d.setAttribute('data-theme', t);
+      d.classList.add('js');
+    })();
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
 
   <style>
-    /* ---------- Colors & fonts (edit here to restyle the whole page) ---------- */
+    /* ======================= Colours & fonts (edit here to restyle the page) ======================= */
+    @property --ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
     :root {
       --bg: #ffffff;
-      --surface: #f5f7f6;
-      --text: #1d2125;
-      --muted: #5c6670;
-      --faint: #858f99;
+      --bg-soft: #f6f8f7;
+      --card: #ffffff;
+      --text: #1b1f23;
+      --muted: #59646f;
+      --faint: #86909a;
       --line: #e4e7ea;
-      --accent: #00653a;          /* Mason green */
+      --accent: #00653a;            /* Mason green */
+      --accent-2: #0b7f78;
       --accent-soft: #e6f2eb;
-      --maxw: 820px;
+      --on-accent: #ffffff;
+      --shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 8px 24px -14px rgba(16, 24, 40, .14);
+      --shadow-hover: 0 2px 4px rgba(16, 24, 40, .05), 0 22px 44px -18px rgba(16, 24, 40, .26);
+      --maxw: 800px;
       --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
       --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      color-scheme: light dark;
+      color-scheme: light;
     }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #101315;
-        --surface: #171b1e;
-        --text: #e3e6e9;
-        --muted: #a2acb5;
-        --faint: #7b858f;
-        --line: #272d32;
-        --accent: #5fd09a;
-        --accent-soft: #163024;
+    :root[data-theme="dark"] {
+      --bg: #0e1113;
+      --bg-soft: #13171a;
+      --card: #14181b;
+      --text: #e4e7ea;
+      --muted: #a0aab4;
+      --faint: #77818b;
+      --line: #252b30;
+      --accent: #5fd09a;
+      --accent-2: #5cc8c2;
+      --accent-soft: #15301f;
+      --on-accent: #06210f;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px -14px rgba(0, 0, 0, .6);
+      --shadow-hover: 0 2px 4px rgba(0, 0, 0, .3), 0 22px 44px -18px rgba(0, 0, 0, .8);
+      color-scheme: dark;
+    }
+    @media (prefers-color-scheme: dark) {   /* same dark palette when JavaScript is off */
+      :root:not([data-theme]) {
+        --bg: #0e1113; --bg-soft: #13171a; --card: #14181b; --text: #e4e7ea; --muted: #a0aab4; --faint: #77818b;
+        --line: #252b30; --accent: #5fd09a; --accent-2: #5cc8c2; --accent-soft: #15301f; --on-accent: #06210f; color-scheme: dark;
       }
     }
 
-    /* ---------- Base ---------- */
+    /* ======================= Base ======================= */
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
     body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--sans);
-      font-size: 16.5px;
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: var(--sans); font-size: 16.5px; line-height: 1.65;
+      -webkit-font-smoothing: antialiased; overflow-x: clip;
+      transition: background-color .3s ease, color .3s ease;
     }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; text-underline-offset: 3px; }
-    a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+    ::selection { background: color-mix(in srgb, var(--accent) 25%, transparent); }
     .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
     .icon { width: 16px; height: 16px; flex: none; fill: currentColor; }
     .icon.stroke { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-    /* ---------- Top navigation ---------- */
+    /* ======================= Top navigation ======================= */
     .nav {
-      position: sticky; top: 0; z-index: 10;
-      background: var(--bg);
-      background: color-mix(in srgb, var(--bg) 88%, transparent);
-      -webkit-backdrop-filter: saturate(1.5) blur(10px);
-      backdrop-filter: saturate(1.5) blur(10px);
+      position: sticky; top: 0; z-index: 20;
+      background: var(--bg); background: color-mix(in srgb, var(--bg) 80%, transparent);
+      -webkit-backdrop-filter: saturate(1.6) blur(12px); backdrop-filter: saturate(1.6) blur(12px);
       border-bottom: 1px solid var(--line);
     }
-    .nav .wrap { height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-    .brand { font-family: var(--serif); font-weight: 600; font-size: 1.15rem; color: var(--text); white-space: nowrap; }
+    .nav .wrap { height: 58px; display: flex; align-items: center; gap: 14px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; margin-right: auto; color: var(--text); font-family: var(--serif); font-weight: 600; font-size: 1.1rem; white-space: nowrap; }
     .brand:hover { text-decoration: none; }
+    .brand-mark {
+      width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: var(--on-accent);
+      font: 600 .78rem/1 var(--sans); letter-spacing: .02em;
+    }
     .nav-links { display: flex; gap: 2px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
     .nav-links::-webkit-scrollbar { display: none; }
-    .nav-links a { color: var(--muted); font-size: .92rem; padding: 6px 10px; border-radius: 6px; white-space: nowrap; }
-    .nav-links a:hover { color: var(--text); background: var(--surface); text-decoration: none; }
+    .nav-links a { position: relative; color: var(--muted); font-size: .9rem; padding: 6px 10px; border-radius: 8px; white-space: nowrap; transition: color .2s; }
+    .nav-links a::after {
+      content: ""; position: absolute; left: 10px; right: 10px; bottom: 1px; height: 2px; border-radius: 2px;
+      background: var(--accent); transform: scaleX(0); transition: transform .25s ease;
+    }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+    .nav-links a.active { color: var(--text); }
+    .icon-btn {
+      width: 36px; height: 36px; flex: none; display: grid; place-items: center; cursor: pointer;
+      border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--muted);
+      transition: color .2s, border-color .2s, transform .3s;
+    }
+    .icon-btn:hover { color: var(--accent); border-color: var(--accent); transform: rotate(-15deg); }
+    .icon-btn .icon { width: 17px; height: 17px; }
+    :root[data-theme="dark"] .i-moon, :root:not([data-theme="dark"]) .i-sun { display: none; }
+    .progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; }
+    .progress span { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transform-origin: 0 50%; transform: scaleX(0); }
 
-    /* ---------- Header: photo + name ---------- */
-    .hero { display: grid; grid-template-columns: 184px 1fr; gap: 40px; align-items: center; padding: 56px 0 8px; }
-    .photo {
-      width: 184px; height: 184px; border-radius: 50%; object-fit: cover; display: block;
-      box-shadow: 0 0 0 1px var(--line), 0 8px 28px rgba(0, 0, 0, .08);
-    }
-    .name { font-family: var(--serif); font-size: 2.7rem; font-weight: 600; line-height: 1.1; letter-spacing: -.01em; margin: 0 0 8px; }
-    .role { margin: 0; color: var(--muted); font-size: 1.05rem; }
-    .contact { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
-    .contact a, .contact span {
-      display: inline-flex; align-items: center; gap: 7px;
-      padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px;
-      color: var(--text); font-size: .88rem; line-height: 1.5;
-    }
-    .contact a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
-    .contact span { color: var(--muted); }
+    /* ======================= Header ======================= */
+    .hero-wrap { position: relative; isolation: isolate; }
 
-    /* ---------- Sections ---------- */
-    section { padding: 26px 0; scroll-margin-top: 64px; }
-    h2 {
-      font-family: var(--serif); font-size: 1.45rem; font-weight: 600; margin: 0 0 14px;
-      display: flex; align-items: center; gap: 14px; scroll-margin-top: 72px;
+    .hero { display: grid; grid-template-columns: auto 1fr; gap: 44px; align-items: center; padding-top: 64px; padding-bottom: 20px; }
+    .photo-ring {
+      padding: 4px; border-radius: 24px; box-shadow: var(--shadow-hover);
+      background: conic-gradient(from var(--ang), var(--accent), var(--accent-2), #5b8def, #a56be0, var(--accent));
+      animation: spin 10s linear infinite;
     }
-    h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-    h3 { font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); margin: 26px 0 14px; }
+    @keyframes spin { to { --ang: 360deg; } }
+    .photo { display: block; width: 232px; height: 232px; object-fit: cover; border-radius: 20px; border: 3px solid var(--bg); transition: transform .5s ease; }
+    .photo-ring:hover .photo { transform: scale(1.015); }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px; margin: 0 0 14px; padding: 4px 13px 4px 11px;
+      font-size: .84rem; font-weight: 500; color: var(--accent); background: var(--accent-soft); border-radius: 999px;
+    }
+    .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: ping 2.4s ease-out infinite; }
+    @keyframes ping {
+      0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); }
+      80%, 100% { box-shadow: 0 0 0 9px transparent; }
+    }
+    .name { font-family: var(--serif); font-size: 3.1rem; font-weight: 600; line-height: 1.05; letter-spacing: -.015em; margin: 0 0 10px; }
+    .tagline { margin: 0; font-size: 1.12rem; color: var(--muted); }
+    .rotator {
+      display: inline-block; font-weight: 600; color: var(--accent);
+      background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+      transition: opacity .35s ease, transform .35s ease;
+    }
+    .rotator.out { opacity: 0; transform: translateY(-8px); }
+    .contact { list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 7px; padding: 6px 13px; cursor: pointer;
+      border: 1px solid var(--line); border-radius: 999px; background: color-mix(in srgb, var(--card) 75%, transparent);
+      color: var(--text); font: 500 .87rem/1.45 var(--sans);
+      transition: transform .2s ease, border-color .2s, color .2s, box-shadow .2s, background-color .2s;
+    }
+    .pill:hover { transform: translateY(-2px); border-color: var(--accent); color: var(--accent); box-shadow: var(--shadow); text-decoration: none; }
+    .pill.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+    .pill.primary:hover { color: var(--on-accent); filter: brightness(1.08); }
+    .js .rise { animation: rise .8s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--d, 0) * 90ms); }
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+    /* ======================= Sections ======================= */
+    section { padding: 30px 0; scroll-margin-top: 66px; }
+    .sec-title { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; font-family: var(--serif); font-size: 1.5rem; font-weight: 600; scroll-margin-top: 76px; }
+    .sec-title::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); }
+    .chip { width: 34px; height: 34px; flex: none; display: grid; place-items: center; border-radius: 10px; background: var(--accent-soft); color: var(--accent); }
+    .chip .icon { width: 18px; height: 18px; }
     .bio p { margin: 0 0 14px; }
     .bio a { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent); text-underline-offset: 3px; }
-    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; padding: 0; list-style: none; }
-    .tags li { font-size: .85rem; padding: 3px 11px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 500; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 0; padding: 0; list-style: none; }
+    .tags li { font-size: .85rem; font-weight: 500; padding: 4px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); transition: transform .2s; }
+    .tags li:hover { transform: translateY(-2px); }
 
-    /* ---------- News & dated lists ---------- */
+    /* ---- Cards (shared) ---- */
+    .card {
+      position: relative; overflow: hidden; background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+      --hue-c: var(--accent);
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, background-color .3s ease;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); border-color: color-mix(in srgb, var(--hue-c) 40%, var(--line)); }
+    .glow::before {   /* soft light that follows the mouse */
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
+      background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--hue-c) 11%, transparent), transparent 65%);
+    }
+    .glow:hover::before { opacity: 1; }
+    [style*="--h"] { --hue-c: hsl(var(--h) 55% 38%); }
+    :root[data-theme="dark"] [style*="--h"] { --hue-c: hsl(var(--h) 62% 66%); }
+
+    /* ---- Research highlights ---- */
+    .hl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .hl { display: flex; flex-direction: column; padding: 20px 18px 16px; box-shadow: var(--shadow); }
+    .hl-icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; background: hsl(var(--h) 70% 94%); color: var(--hue-c); }
+    :root[data-theme="dark"] .hl-icon { background: hsl(var(--h) 35% 16%); }
+    .hl-icon .icon { width: 20px; height: 20px; }
+    .hl-kicker { margin-top: 14px; font-size: .72rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--hue-c); }
+    .hl-title { margin: 2px 0 0; font-size: 1.02rem; font-weight: 600; line-height: 1.35; }
+    .hl-metric { margin-top: 12px; font-family: var(--serif); font-size: 2.05rem; font-weight: 600; line-height: 1; color: var(--hue-c); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .hl-cap { margin-top: 4px; font-size: .8rem; color: var(--muted); }
+    .hl-text { flex: 1; margin: 10px 0 0; font-size: .89rem; color: var(--muted); }
+    .hl-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); }
+    .more { display: inline-flex; align-items: center; gap: 4px; font-size: .85rem; font-weight: 600; color: var(--hue-c); }
+    .more:hover { text-decoration: none; }
+    .more .arr { transition: transform .2s; }
+    .card:hover .more .arr { transform: translateX(4px); }
+
+    /* ---- News timeline ---- */
     .dated { list-style: none; padding: 0; margin: 0; }
     .dated li { display: grid; grid-template-columns: 84px 1fr; gap: 14px; padding: 6px 0; }
     .dated time, .dated .year { color: var(--faint); font-size: .9rem; font-variant-numeric: tabular-nums; padding-top: 1px; }
     .dated.short li { grid-template-columns: 46px 1fr; }
+    .timeline li { padding: 0; }
+    .timeline time { padding-top: 8px; }
+    .timeline li > span { position: relative; padding: 7px 10px 7px 22px; border-left: 2px solid var(--line); border-radius: 0 10px 10px 0; transition: background-color .2s; }
+    .timeline li:hover > span { background: var(--bg-soft); }
+    .timeline li > span::before {
+      content: ""; position: absolute; left: -7px; top: 15px; width: 12px; height: 12px; border-radius: 50%;
+      background: var(--bg); border: 2px solid var(--accent); transition: background-color .2s, transform .2s;
+    }
+    .timeline li:hover > span::before { background: var(--accent); transform: scale(1.15); }
+    .timeline li:first-child > span::before { background: var(--accent); animation: ping 2.4s ease-out infinite; }
 
-    /* ---------- Publications ---------- */
-    .pubs { list-style: none; padding: 0; margin: 0; display: grid; gap: 24px; }
-    .pub { display: grid; grid-template-columns: 100px 1fr; gap: 18px; }
+    /* ---- Publications ---- */
+    .filter { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; margin: 0 0 6px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-soft); }
+    .filter button {
+      border: 0; background: transparent; color: var(--muted); cursor: pointer;
+      font: 500 .85rem/1.4 var(--sans); padding: 6px 12px; border-radius: 8px;
+      transition: background-color .2s, color .2s, box-shadow .2s;
+    }
+    .filter button:hover { color: var(--text); }
+    .filter button.on { background: var(--card); color: var(--text); box-shadow: var(--shadow); }
+    .pub-group { animation: rise .45s ease both; }
+    .pub-group[hidden] { display: none; }
+    h3 { display: flex; align-items: center; gap: 8px; margin: 26px 0 12px; font-size: .76rem; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--faint); }
+    h3 .n { font-size: .7rem; letter-spacing: 0; padding: 1px 7px; border-radius: 999px; background: var(--bg-soft); border: 1px solid var(--line); color: var(--muted); }
+    .pubs { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+    .pub { display: grid; grid-template-columns: 96px 1fr; gap: 18px; padding: 16px 18px; }
     .venue {
       align-self: start; margin-top: 2px; text-align: center; white-space: nowrap;
-      font-size: .76rem; font-weight: 600; letter-spacing: .02em;
-      color: var(--accent); background: var(--accent-soft); border-radius: 6px; padding: 3px 6px;
+      font-size: .75rem; font-weight: 600; letter-spacing: .02em; padding: 4px 6px; border-radius: 7px;
+      color: hsl(var(--h, 150) 55% 32%); background: hsl(var(--h, 150) 65% 95%); border: 1px solid hsl(var(--h, 150) 45% 85%);
     }
+    :root[data-theme="dark"] .venue { color: hsl(var(--h, 150) 70% 74%); background: hsl(var(--h, 150) 30% 15%); border-color: hsl(var(--h, 150) 30% 26%); }
     .pub-title { font-weight: 600; line-height: 1.45; }
-    .pub-authors, .pub-where { color: var(--muted); font-size: .93rem; margin-top: 2px; }
+    .pub-title a { color: var(--text); }
+    .pub-title a:hover { color: var(--hue-c); text-decoration: none; }
+    .pub-authors, .pub-where { color: var(--muted); font-size: .92rem; margin-top: 2px; }
     .pub-authors b { color: var(--text); font-weight: 600; }
     .pub-where { font-style: italic; }
-    .pub-note { font-size: .93rem; margin-top: 6px; }
-    .pub-links { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px; margin-top: 9px; }
+    .pub-note { font-size: .92rem; margin-top: 6px; }
+    .pub-links { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px; margin-top: 10px; }
     .pub-links a, .pub-links summary {
-      display: inline-block; font-size: .78rem; font-weight: 500; line-height: 1.6;
-      padding: 1px 10px; border: 1px solid var(--line); border-radius: 6px;
-      color: var(--muted); cursor: pointer; list-style: none; user-select: none;
+      display: inline-block; font-size: .78rem; font-weight: 500; line-height: 1.6; padding: 1px 10px;
+      border: 1px solid var(--line); border-radius: 7px; background: var(--card); color: var(--muted);
+      cursor: pointer; list-style: none; user-select: none; transition: color .2s, border-color .2s;
     }
-    .pub-links a:hover, .pub-links summary:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; }
+    .pub-links a:hover, .pub-links summary:hover { color: var(--hue-c); border-color: var(--hue-c); text-decoration: none; }
     .pub-links summary { width: fit-content; }
     .pub-links summary::-webkit-details-marker { display: none; }
     .pub-links details { display: flex; flex-direction: column; align-items: flex-start; }
     .pub-links details[open] { flex-basis: 100%; }
-    .pub-links details[open] summary { color: var(--accent); border-color: var(--accent); }
+    .pub-links details[open] summary { color: var(--hue-c); border-color: var(--hue-c); }
     .pub-links pre {
       align-self: stretch; margin: 8px 0 0; padding: 12px 14px; overflow-x: auto;
       font: .76rem/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      background: var(--surface); border: 1px solid var(--line); border-radius: 8px; color: var(--text);
+      background: var(--bg-soft); border: 1px solid var(--line); border-radius: 10px; color: var(--text);
     }
-    .footnote { color: var(--faint); font-size: .85rem; margin: 16px 0 0; }
+    .footnote { color: var(--faint); font-size: .85rem; margin: 14px 0 0; }
 
-    /* ---------- Awards / Service side by side ---------- */
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0 44px; }
-    .two-col > div { scroll-margin-top: 64px; }
+    /* ---- Awards / Service ---- */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .box { padding: 20px 22px 14px; scroll-margin-top: 76px; }
+    .box .sec-title { font-size: 1.25rem; margin-bottom: 10px; }
+    .box .sec-title::after { display: none; }
+    .roles { list-style: none; padding: 0; margin: 0; }
+    .roles li { padding: 5px 0; }
+    .roles b { display: block; font-size: .78rem; font-weight: 600; letter-spacing: .02em; color: var(--faint); }
 
-    /* ---------- Footer ---------- */
-    footer { border-top: 1px solid var(--line); margin-top: 26px; padding: 22px 0 44px; color: var(--faint); font-size: .85rem; }
-    footer .wrap { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
-    .visitor-map { width: 200px; height: 150px; overflow: hidden; border-radius: 8px; }
+    /* ======================= Footer & floating bits ======================= */
+    footer { margin-top: 40px; padding: 26px 0 40px; border-top: 1px solid var(--line); background: var(--bg-soft); color: var(--faint); font-size: .85rem; }
+    footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .foot-links { display: flex; gap: 8px; margin-top: 10px; }
+    .foot-links a { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--muted); transition: color .2s, border-color .2s, transform .2s; }
+    .foot-links a:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
+    .visitor-map { width: 200px; height: 150px; overflow: hidden; border-radius: 10px; }
+    .to-top {
+      position: fixed; right: 20px; bottom: 20px; z-index: 30; width: 42px; height: 42px; display: grid; place-items: center; cursor: pointer;
+      border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--text); box-shadow: var(--shadow-hover);
+      opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .25s, transform .25s, color .2s, border-color .2s;
+    }
+    .to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+    .to-top:hover { color: var(--accent); border-color: var(--accent); }
+    .toast {
+      position: fixed; left: 50%; bottom: 28px; z-index: 40; padding: 9px 16px; border-radius: 10px;
+      background: var(--text); color: var(--bg); font-size: .88rem; font-weight: 500; box-shadow: var(--shadow-hover);
+      opacity: 0; transform: translate(-50%, 16px); pointer-events: none; transition: opacity .25s, transform .25s;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-    /* ---------- Phones & small tablets ---------- */
-    @media (max-width: 720px) {
-      .two-col { grid-template-columns: 1fr; }
-      .two-col > div + div { margin-top: 26px; }
+    /* ======================= Scroll reveal ======================= */
+    .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--d, 0) * 80ms); }
+    .js .reveal.in { opacity: 1; transform: none; }
+    .js .reveal.done { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, background-color .3s ease; transition-delay: 0s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+      .js .reveal { opacity: 1; transform: none; }
+    }
+
+    /* ======================= Phones & small tablets ======================= */
+    @media (max-width: 760px) {
+      .hl-grid, .two-col { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
       body { font-size: 16px; }
       .brand { display: none; }
-      .nav .wrap { justify-content: center; padding: 0 10px; }
-      .nav-links a { padding: 6px 8px; font-size: .88rem; }
-      .nav-links a[href="#about"] { display: none; }
-      .hero { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 18px; padding-top: 32px; }
-      .photo { width: 148px; height: 148px; }
-      .name { font-size: 2.2rem; }
+      .nav .wrap { padding: 0 12px; justify-content: space-between; }
+      .nav-links { -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); }
+      .nav-links a { padding: 6px 8px; font-size: .87rem; }
+      .nav-links a::after { left: 8px; right: 8px; }
+      .nav-links a[href="#about"], .nav-links a[href="#service"], .nav-links a[href="CV.pdf"] { display: none; }
+      .hero { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 24px; padding-top: 36px; }
+      .photo { width: 196px; height: 196px; }
+      .name { font-size: 2.4rem; }
       .contact { justify-content: center; }
-      .pub { grid-template-columns: 1fr; gap: 6px; }
+      .pub { grid-template-columns: 1fr; gap: 8px; padding: 14px; }
       .venue { justify-self: start; }
-      .dated li { grid-template-columns: 74px 1fr; gap: 10px; }
+      .dated li { grid-template-columns: 72px 1fr; gap: 10px; }
       .dated.short li { grid-template-columns: 42px 1fr; }
+      .to-top { right: 14px; bottom: 14px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Icon set (used via <use href="#i-...">) -->
+  <!-- ======================= Icons (used via <use href="#i-...">) ======================= -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M3 6.5l9 6.5 9-6.5"/></symbol>
     <symbol id="i-scholar" viewBox="0 0 24 24"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></symbol>
     <symbol id="i-github" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
     <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></symbol>
     <symbol id="i-cv" viewBox="0 0 24 24"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z"/><path d="M14 2.5V8h5.5M8.5 13h7M8.5 17h7"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M1.5 12H4M20 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="6.5"/><path d="M8.2 14l-1.2 8.5 5-3 5 3-1.2-8.5"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></symbol>
   </svg>
 
+  <!-- ======================= Navigation ======================= -->
   <nav class="nav" aria-label="Main">
     <div class="wrap">
-      <a class="brand" href="#about">Yu Sun</a>
+      <a class="brand" href="#about"><span class="brand-mark">YS</span>Yu Sun</a>
       <div class="nav-links">
         <a href="#about">About</a>
+        <a href="#research">Research</a>
         <a href="#news">News</a>
         <a href="#publications">Publications</a>
         <a href="#awards">Awards</a>
         <a href="#service">Service</a>
         <a href="CV.pdf">CV</a>
       </div>
+      <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch light / dark theme" title="Switch light / dark theme">
+        <svg class="icon stroke i-moon"><use href="#i-moon"/></svg>
+        <svg class="icon stroke i-sun"><use href="#i-sun"/></svg>
+      </button>
     </div>
+    <div class="progress" aria-hidden="true"><span id="bar"></span></div>
   </nav>
+
+  <!-- ======================= Header ======================= -->
+  <header class="hero-wrap" id="about">
+    <div class="wrap hero">
+      <div class="photo-ring rise">
+        <img class="photo" src="images/yu_sun.jpg" alt="Photo of Yu Sun" width="232" height="232">
+      </div>
+      <div>
+        <p class="eyebrow rise" style="--d:1"><span class="dot"></span>CS Ph.D. Student · George Mason University</p>
+        <h1 class="name rise" style="--d:2">Yu Sun</h1>
+        <p class="tagline rise" style="--d:3">I work on
+          <span class="rotator" data-words="reliable LLM inference|fault-tolerant GPU systems|LLM resilience to bit flips|hardware-fault security for AI">reliable LLM inference</span></p>
+        <ul class="contact rise" style="--d:4">
+          <li><button class="pill" id="email" type="button" data-u="ysun23" data-d="gmu.edu" title="Click to copy my email address"><svg class="icon stroke"><use href="#i-mail"/></svg>ysun23 [at] gmu.edu</button></li>
+          <li><a class="pill" href="https://scholar.google.com/citations?user=2h1_I5IAAAAJ&amp;hl=en"><svg class="icon"><use href="#i-scholar"/></svg>Scholar</a></li>
+          <li><a class="pill" href="https://github.com/pipijing13"><svg class="icon"><use href="#i-github"/></svg>GitHub</a></li>
+          <li><a class="pill" href="https://www.linkedin.com/in/yu-sun-58a423257/"><svg class="icon"><use href="#i-linkedin"/></svg>LinkedIn</a></li>
+          <li><a class="pill primary" href="CV.pdf"><svg class="icon stroke"><use href="#i-cv"/></svg>CV</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
 
   <main class="wrap">
 
     <!-- ===================== ABOUT ===================== -->
-    <section id="about" style="padding-top:0">
-      <header class="hero">
-        <img class="photo" src="images/yu_sun.jpg" alt="Photo of Yu Sun" width="184" height="184">
-        <div>
-          <h1 class="name">Yu Sun</h1>
-          <p class="role">Ph.D. Student, Computer Science<br>George Mason University</p>
-          <ul class="contact">
-            <li><span title="Email"><svg class="icon stroke"><use href="#i-mail"/></svg>ysun23 [at] gmu.edu</span></li>
-            <li><a href="https://scholar.google.com/citations?user=2h1_I5IAAAAJ&amp;hl=en"><svg class="icon"><use href="#i-scholar"/></svg>Google Scholar</a></li>
-            <li><a href="https://github.com/pipijing13"><svg class="icon"><use href="#i-github"/></svg>GitHub</a></li>
-            <li><a href="https://www.linkedin.com/in/yu-sun-58a423257/"><svg class="icon"><use href="#i-linkedin"/></svg>LinkedIn</a></li>
-            <li><a href="CV.pdf"><svg class="icon stroke"><use href="#i-cv"/></svg>CV</a></li>
-          </ul>
-        </div>
-      </header>
+    <section class="bio reveal" style="padding-top:30px">
+      <p>
+        I am a Ph.D. student in the Department of Computer Science at George Mason University,
+        advised by <a href="https://lishanyang.github.io/">Dr. Lishan Yang</a>.
+        My research focuses on the reliability and security of large language model (LLM) inference
+        under hardware faults: how bit flips in model weights and activations propagate into silent
+        errors, how they can be exploited to break model safety, and how to tolerate them online with
+        low overhead.
+      </p>
+      <p>
+        Before joining Mason, I received my M.S. in Electronic Information from the University of
+        Science and Technology of China (USTC) in 2023, advised by
+        <a href="http://staff.ustc.edu.cn/~zsmith/">Dr. Kaiqin Chu</a>,
+        and my B.S. in Horticulture from Zhejiang University in 2020.
+      </p>
+      <ul class="tags" aria-label="Research interests">
+        <li>GPU Reliability</li>
+        <li>Fault Tolerance</li>
+        <li>Large Language Models</li>
+      </ul>
+    </section>
 
-      <div class="bio" style="margin-top:32px">
-        <p>
-          I am a Ph.D. student in the Department of Computer Science at George Mason University,
-          advised by <a href="https://lishanyang.github.io/">Dr. Lishan Yang</a>.
-          My research focuses on the reliability and security of large language model (LLM) inference
-          under hardware faults: how bit flips in model weights and activations propagate into silent
-          errors, how they can be exploited to break model safety, and how to tolerate them online with
-          low overhead.
-        </p>
-        <p>
-          Before joining Mason, I received my M.S. in Electronic Information from the University of
-          Science and Technology of China (USTC) in 2023, advised by
-          <a href="http://staff.ustc.edu.cn/~zsmith/">Dr. Kaiqin Chu</a>,
-          and my B.S. in Horticulture from Zhejiang University in 2020.
-        </p>
-        <ul class="tags" aria-label="Research interests">
-          <li>GPU Reliability</li>
-          <li>Fault Tolerance</li>
-          <li>Large Language Models</li>
-        </ul>
+    <!-- ===================== RESEARCH HIGHLIGHTS ===================== -->
+    <section id="research">
+      <h2 class="sec-title"><span class="chip"><svg class="icon stroke"><use href="#i-star"/></svg></span>Research Highlights</h2>
+      <div class="hl-grid">
+
+        <article class="card glow hl reveal" style="--h:210; --d:0">
+          <div class="hl-icon"><svg class="icon stroke"><use href="#i-pulse"/></svg></div>
+          <div class="hl-kicker">Understand</div>
+          <h4 class="hl-title">How hardware faults break LLM inference</h4>
+          <div class="hl-metric">End-to-end</div>
+          <div class="hl-cap">resilience study of LLM inference</div>
+          <p class="hl-text">Fault injection into model weights and neuron outputs, across models and decoding strategies.</p>
+          <div class="hl-foot"><span class="venue" style="--h:210">SC&nbsp;'25</span><a class="more" href="https://doi.org/10.1145/3712285.3759803">Paper <span class="arr">&rarr;</span></a></div>
+        </article>
+
+        <article class="card glow hl reveal" style="--h:150; --d:1">
+          <div class="hl-icon"><svg class="icon stroke"><use href="#i-shield"/></svg></div>
+          <div class="hl-kicker">Protect</div>
+          <h4 class="hl-title">Low-cost online fault tolerance</h4>
+          <div class="hl-metric"><span class="count" data-to="92.92" data-dec="2" data-suffix="%">92.92%</span></div>
+          <div class="hl-cap">fewer SDCs at only 3.42% overhead</div>
+          <p class="hl-text">FT2 profiles value bounds on the first generated token and uses them to guard critical layers for the rest of generation.</p>
+          <div class="hl-foot"><span class="venue" style="--h:265">HPDC&nbsp;'25</span><a class="more" href="ft2.pdf">Paper <span class="arr">&rarr;</span></a></div>
+        </article>
+
+        <article class="card glow hl reveal" style="--h:18; --d:2">
+          <div class="hl-icon"><svg class="icon stroke"><use href="#i-zap"/></svg></div>
+          <div class="hl-kicker">Attack</div>
+          <h4 class="hl-title">Bit flips as a jailbreak vector</h4>
+          <div class="hl-metric"><span class="count" data-to="25" data-prefix="&le; ">&le; 25</span></div>
+          <div class="hl-cap">targeted bit flips to jailbreak an aligned LLM</div>
+          <p class="hl-text">PrisonBreak uncensors safety-aligned LLMs in memory, shown end-to-end with Rowhammer on a GDDR6 GPU.</p>
+          <div class="hl-foot"><span class="venue" style="--h:18">ICLR&nbsp;'27</span><a class="more" href="https://arxiv.org/abs/2412.07192">Paper <span class="arr">&rarr;</span></a></div>
+        </article>
       </div>
     </section>
 
     <!-- ===================== NEWS (newest first) ===================== -->
-    <section id="news">
-      <h2>News</h2>
-      <ul class="dated">
-        <li><time datetime="2025-07">Jul 2025</time><span>Our paper on the end-to-end resilience of LLM inference was accepted to <b>SC '25</b>!</span></li>
-        <li><time datetime="2025-06">Jun 2025</time><span>Attended <b>SIGMETRICS '25</b> with a student travel grant.</span></li>
-        <li><time datetime="2025-04">Apr 2025</time><span>FT2 was accepted to <b>HPDC '25</b>!</span></li>
-        <li><time datetime="2024-11">Nov 2024</time><span>Attended <b>SC '24</b> as a student volunteer.</span></li>
-        <li><time datetime="2023-11">Nov 2023</time><span>Attended <b>SC '23</b>.</span></li>
+    <section id="news" class="reveal">
+      <h2 class="sec-title"><span class="chip"><svg class="icon stroke"><use href="#i-bell"/></svg></span>News</h2>
+      <ul class="dated timeline">
+        <li><time datetime="2026-12">Dec 2026</time><span>PrisonBreak was accepted to <b>ICLR&nbsp;'27</b>!</span></li>
+        <li><time datetime="2026-09">Sep 2026</time><span>DiscoFI was accepted to <b>ACM SIGMETRICS</b> (POMACS)!</span></li>
+        <li><time datetime="2026-04">Apr 2026</time><span>Our paper on performance variability in GPU clusters was accepted to <b>IEEE&nbsp;TPDS</b>!</span></li>
+        <li><time datetime="2025-07">Jul 2025</time><span>Our paper on the end-to-end resilience of LLM inference was accepted to <b>SC&nbsp;'25</b>!</span></li>
+        <li><time datetime="2025-06">Jun 2025</time><span>Attended <b>SIGMETRICS&nbsp;'25</b> with a student travel grant.</span></li>
+        <li><time datetime="2025-04">Apr 2025</time><span>FT2 was accepted to <b>HPDC&nbsp;'25</b>!</span></li>
+        <li><time datetime="2024-11">Nov 2024</time><span>Attended <b>SC&nbsp;'24</b> as a student volunteer.</span></li>
+        <li><time datetime="2023-11">Nov 2023</time><span>Attended <b>SC&nbsp;'23</b>.</span></li>
         <li><time datetime="2023-08">Aug 2023</time><span>Started my Ph.D. at George Mason University.</span></li>
       </ul>
     </section>
 
     <!-- ===================== PUBLICATIONS ===================== -->
     <section id="publications">
-      <h2>Publications</h2>
+      <h2 class="sec-title"><span class="chip"><svg class="icon stroke"><use href="#i-book"/></svg></span>Publications</h2>
+      <div class="filter" role="group" aria-label="Filter publications">
+        <button type="button" class="on" aria-pressed="true" data-f="all">All</button>
+        <button type="button" aria-pressed="false" data-f="first">First-author</button>
+        <button type="button" aria-pressed="false" data-f="co">Co-authored</button>
+        <button type="button" aria-pressed="false" data-f="ms">M.S. work</button>
+      </div>
 
-      <h3 style="margin-top:6px">LLM Reliability &amp; Security</h3>
-      <ul class="pubs">
-
-        <li class="pub">
-          <span class="venue">SC '25</span>
-          <div>
-            <div class="pub-title">Demystifying the Resilience of Large Language Model Inference: An End-to-End Perspective</div>
-            <div class="pub-authors"><b>Yu Sun</b>, Zachary Coalson, Shiyang Chen, Hang Liu, Zhao Zhang, Sanghyun Hong, Bo Fang, Lishan Yang</div>
-            <div class="pub-where">International Conference for High Performance Computing, Networking, Storage, and Analysis (SC '25)</div>
-            <div class="pub-note">A fault-injection study of how bit flips in model weights and neuron outputs affect LLM inference, across models and decoding strategies.</div>
-            <div class="pub-links">
-              <a href="https://doi.org/10.1145/3712285.3759803">Paper</a>
-              <a href="https://github.com/pipijing13/sc25-LLM-reliability-assessment">Code</a>
-              <details><summary>BibTeX</summary><pre>@inproceedings{sun2025demystifying,
+      <div class="pub-group" data-group="first">
+        <h3>First-Author Papers <span class="n">2</span></h3>
+        <ul class="pubs">
+          <li class="card glow pub reveal" style="--h:210">
+            <span class="venue">SC&nbsp;'25</span>
+            <div>
+              <div class="pub-title"><a href="https://doi.org/10.1145/3712285.3759803">Demystifying the Resilience of Large Language Model Inference: An End-to-End Perspective</a></div>
+              <div class="pub-authors"><b>Yu Sun</b>, Zachary Coalson, Shiyang Chen, Hang Liu, Zhao Zhang, Sanghyun Hong, Bo Fang, Lishan Yang</div>
+              <div class="pub-where">International Conference for High Performance Computing, Networking, Storage, and Analysis (SC&nbsp;'25)</div>
+              <div class="pub-note">A fault-injection study of how bit flips in model weights and neuron outputs affect LLM inference, across models and decoding strategies.</div>
+              <div class="pub-links">
+                <a href="https://doi.org/10.1145/3712285.3759803">Paper</a>
+                <a href="https://github.com/pipijing13/sc25-LLM-reliability-assessment">Code</a>
+                <details><summary>BibTeX</summary><pre>@inproceedings{sun2025demystifying,
   title     = {Demystifying the Resilience of Large Language Model Inference:
                An End-to-End Perspective},
   author    = {Sun, Yu and Coalson, Zachary and Chen, Shiyang and Liu, Hang and
@@ -311,22 +540,22 @@
   publisher = {ACM},
   doi       = {10.1145/3712285.3759803}
 }</pre></details>
+              </div>
             </div>
-          </div>
-        </li>
+          </li>
 
-        <li class="pub">
-          <span class="venue">HPDC '25</span>
-          <div>
-            <div class="pub-title">FT2: First-Token-Inspired Online Fault Tolerance on Critical Layers for Generative Large Language Models</div>
-            <div class="pub-authors"><b>Yu Sun</b>, Zhu Zhu, Cherish Mulpuru, Roberto Gioiosa, Zhao Zhang, Bo Fang, Lishan Yang</div>
-            <div class="pub-where">34th International Symposium on High-Performance Parallel and Distributed Computing (HPDC '25)</div>
-            <div class="pub-note">Uses value bounds profiled from the first generated token to protect critical layers during the rest of generation, reducing silent data corruptions (SDCs) by 92.92% at 3.42% overhead.</div>
-            <div class="pub-links">
-              <a href="ft2.pdf">PDF</a>
-              <a href="https://doi.org/10.1145/3731545.3731570">DOI</a>
-              <a href="https://github.com/pipijing13/FT2-LLM-inference-protection">Code</a>
-              <details><summary>BibTeX</summary><pre>@inproceedings{sun2025ft2,
+          <li class="card glow pub reveal" style="--h:265; --d:1">
+            <span class="venue">HPDC&nbsp;'25</span>
+            <div>
+              <div class="pub-title"><a href="ft2.pdf">FT2: First-Token-Inspired Online Fault Tolerance on Critical Layers for Generative Large Language Models</a></div>
+              <div class="pub-authors"><b>Yu Sun</b>, Zhu Zhu, Cherish Mulpuru, Roberto Gioiosa, Zhao Zhang, Bo Fang, Lishan Yang</div>
+              <div class="pub-where">34th International Symposium on High-Performance Parallel and Distributed Computing (HPDC&nbsp;'25)</div>
+              <div class="pub-note">Uses value bounds profiled from the first generated token to protect critical layers during the rest of generation, reducing silent data corruptions (SDCs) by 92.92% at 3.42% overhead.</div>
+              <div class="pub-links">
+                <a href="ft2.pdf">PDF</a>
+                <a href="https://doi.org/10.1145/3731545.3731570">DOI</a>
+                <a href="https://github.com/pipijing13/FT2-LLM-inference-protection">Code</a>
+                <details><summary>BibTeX</summary><pre>@inproceedings{sun2025ft2,
   title     = {{FT2}: First-Token-Inspired Online Fault Tolerance on Critical
                Layers for Generative Large Language Models},
   author    = {Sun, Yu and Zhu, Zhu and Mulpuru, Cherish and Gioiosa, Roberto and
@@ -337,45 +566,100 @@
   publisher = {ACM},
   doi       = {10.1145/3731545.3731570}
 }</pre></details>
+              </div>
             </div>
-          </div>
-        </li>
+          </li>
+        </ul>
+      </div>
 
-        <li class="pub">
-          <span class="venue">arXiv</span>
-          <div>
-            <div class="pub-title">PrisonBreak: Jailbreaking Large Language Models with at Most Twenty-Five Targeted Bit-flips</div>
-            <div class="pub-authors">Zachary Coalson, Jeonghyun Woo, Chris S. Lin, Joyce Qu, <b>Yu Sun</b>, Shiyang Chen, Lishan Yang, Gururaj Saileshwar, Prashant Nair, Bo Fang, Sanghyun Hong</div>
-            <div class="pub-where">arXiv preprint arXiv:2412.07192</div>
-            <div class="pub-note">Shows that flipping 5&ndash;25 bits in model weights can jailbreak safety-aligned LLMs, including an end-to-end Rowhammer exploit on a GDDR6 GPU.</div>
-            <div class="pub-links">
-              <a href="https://arxiv.org/abs/2412.07192">arXiv</a>
-              <details><summary>BibTeX</summary><pre>@article{coalson2024prisonbreak,
-  title   = {{PrisonBreak}: Jailbreaking Large Language Models with at Most
-             Twenty-Five Targeted Bit-flips},
-  author  = {Coalson, Zachary and Woo, Jeonghyun and Lin, Chris S. and Qu, Joyce and
-             Sun, Yu and Chen, Shiyang and Yang, Lishan and Saileshwar, Gururaj and
-             Nair, Prashant and Fang, Bo and Hong, Sanghyun},
-  journal = {arXiv preprint arXiv:2412.07192},
-  year    = {2024}
+      <div class="pub-group" data-group="co">
+        <h3>Co-Authored Papers <span class="n">3</span></h3>
+        <ul class="pubs">
+          <li class="card glow pub reveal" style="--h:18">
+            <span class="venue">ICLR&nbsp;'27</span>
+            <div>
+              <div class="pub-title"><a href="https://arxiv.org/abs/2412.07192">PrisonBreak: Jailbreaking Large Language Models with at Most Twenty-Five Targeted Bit-flips</a></div>
+              <div class="pub-authors">Zachary Coalson, Jeonghyun Woo, Chris S. Lin, Joyce Qu, <b>Yu Sun</b>, Shiyang Chen, Lishan Yang, Gururaj Saileshwar, Prashant Nair, Bo Fang, Sanghyun Hong</div>
+              <div class="pub-where">International Conference on Learning Representations (ICLR 2027)</div>
+              <div class="pub-note">Shows that flipping 5&ndash;25 bits in model weights can jailbreak safety-aligned LLMs, including an end-to-end Rowhammer exploit on a GDDR6 GPU.</div>
+              <div class="pub-links">
+                <a href="https://arxiv.org/abs/2412.07192">arXiv</a>
+                <details><summary>BibTeX</summary><pre>@inproceedings{coalson2027prisonbreak,
+  title     = {{PrisonBreak}: Jailbreaking Large Language Models with at Most
+               Twenty-Five Targeted Bit-flips},
+  author    = {Coalson, Zachary and Woo, Jeonghyun and Lin, Chris S. and Qu, Joyce and
+               Sun, Yu and Chen, Shiyang and Yang, Lishan and Saileshwar, Gururaj and
+               Nair, Prashant and Fang, Bo and Hong, Sanghyun},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027}
 }</pre></details>
+              </div>
             </div>
-          </div>
-        </li>
-      </ul>
+          </li>
 
-      <h3>Earlier Work: Biophotonics (M.S.)</h3>
-      <ul class="pubs">
+          <li class="card glow pub reveal" style="--h:172; --d:1">
+            <span class="venue">POMACS&nbsp;'26</span>
+            <div>
+              <div class="pub-title"><a href="https://doi.org/10.1145/3857365">DiscoFI: Discovering Safety-Critical Faults of Autonomous Driving Systems through Two-Phase Fault Injection</a></div>
+              <div class="pub-authors">Daehyun Lee, <b>Yu Sun</b>, Yiyang Lu, Anna Schmedding, Homa Alemzadeh, Evgenia Smirni, Lishan Yang</div>
+              <div class="pub-where">Proceedings of the ACM on Measurement and Analysis of Computing Systems (POMACS / SIGMETRICS), 10(3), 2026</div>
+              <div class="pub-note">A two-phase fault-injection framework that uses open-loop trajectory error to prioritize fault sites, then confirms them in closed-loop simulation to find safety-critical hardware faults in autonomous driving systems.</div>
+              <div class="pub-links">
+                <a href="https://doi.org/10.1145/3857365">DOI</a>
+                <details><summary>BibTeX</summary><pre>@article{lee2026discofi,
+  title   = {{DiscoFI}: Discovering Safety-Critical Faults of Autonomous Driving
+             Systems through Two-Phase Fault Injection},
+  author  = {Lee, Daehyun and Sun, Yu and Lu, Yiyang and Schmedding, Anna and
+             Alemzadeh, Homa and Smirni, Evgenia and Yang, Lishan},
+  journal = {Proceedings of the ACM on Measurement and Analysis of Computing Systems},
+  volume  = {10},
+  number  = {3},
+  pages   = {1--25},
+  year    = {2026},
+  doi     = {10.1145/3857365}
+}</pre></details>
+              </div>
+            </div>
+          </li>
 
-        <li class="pub">
-          <span class="venue">JSTQE '23</span>
-          <div>
-            <div class="pub-title">Quantification of Intra Embryonic Motions Through Label Free and Fast Imaging of Yolk Granules</div>
-            <div class="pub-authors"><b>Yu Sun</b>, Ruijie Shi, Xiangyang Chen, Jingde Fang, Zachary J. Smith, Kaiqin Chu</div>
-            <div class="pub-where">IEEE Journal of Selected Topics in Quantum Electronics, 29(4): Biophotonics, pp. 1&ndash;8, 2023</div>
-            <div class="pub-links">
-              <a href="https://doi.org/10.1109/JSTQE.2023.3237585">DOI</a>
-              <details><summary>BibTeX</summary><pre>@article{sun2023quantification,
+          <li class="card glow pub reveal" style="--h:232; --d:2">
+            <span class="venue">TPDS&nbsp;'26</span>
+            <div>
+              <div class="pub-title"><a href="https://doi.org/10.1109/TPDS.2026.3684387">Quantifying Performance Variability in GPU Clusters</a></div>
+              <div class="pub-authors">Michael Mogilevsky, Hazem Zaky, <b>Yu Sun</b>, Mingkai Zheng, Lishan Yang, Zhao Zhang</div>
+              <div class="pub-where">IEEE Transactions on Parallel and Distributed Systems, 37(6): 1400&ndash;1411, 2026</div>
+              <div class="pub-note">Characterizes performance variability of NVIDIA A100 GPUs and GH200 superchips on two supercomputers, with up to 12.2% variability for scientific applications and up to 10.4% for single-GPU LLM training.</div>
+              <div class="pub-links">
+                <a href="https://doi.org/10.1109/TPDS.2026.3684387">DOI</a>
+                <details><summary>BibTeX</summary><pre>@article{mogilevsky2026quantifying,
+  title   = {Quantifying Performance Variability in GPU Clusters},
+  author  = {Mogilevsky, Michael and Zaky, Hazem and Sun, Yu and Zheng, Mingkai and
+             Yang, Lishan and Zhang, Zhao},
+  journal = {IEEE Transactions on Parallel and Distributed Systems},
+  volume  = {37},
+  number  = {6},
+  pages   = {1400--1411},
+  year    = {2026},
+  doi     = {10.1109/TPDS.2026.3684387}
+}</pre></details>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="pub-group" data-group="ms">
+        <h3>Earlier Work: Biomedical Image Processing (M.S.) <span class="n">2</span></h3>
+        <ul class="pubs">
+          <li class="card glow pub reveal" style="--h:335">
+            <span class="venue">JSTQE&nbsp;'23</span>
+            <div>
+              <div class="pub-title"><a href="https://doi.org/10.1109/JSTQE.2023.3237585">Quantification of Intra Embryonic Motions Through Label Free and Fast Imaging of Yolk Granules</a></div>
+              <div class="pub-authors"><b>Yu Sun</b>, Ruijie Shi, Xiangyang Chen, Jingde Fang, Zachary J. Smith, Kaiqin Chu</div>
+              <div class="pub-where">IEEE Journal of Selected Topics in Quantum Electronics, 29(4): Biophotonics, pp. 1&ndash;8, 2023</div>
+              <div class="pub-links">
+                <a href="https://doi.org/10.1109/JSTQE.2023.3237585">DOI</a>
+                <details><summary>BibTeX</summary><pre>@article{sun2023quantification,
   title   = {Quantification of Intra Embryonic Motions Through Label Free and
              Fast Imaging of Yolk Granules},
   author  = {Sun, Yu and Shi, Ruijie and Chen, Xiangyang and Fang, Jingde and
@@ -387,19 +671,19 @@
   year    = {2023},
   doi     = {10.1109/JSTQE.2023.3237585}
 }</pre></details>
+              </div>
             </div>
-          </div>
-        </li>
+          </li>
 
-        <li class="pub">
-          <span class="venue">Front. Phys.</span>
-          <div>
-            <div class="pub-title">Asymmetrical Illumination Enables Lipid Droplets Segmentation in <i>Caenorhabditis elegans</i> Using Epi-Illumination Dark Field Microscopy</div>
-            <div class="pub-authors">Ruijie Shi*, <b>Yu Sun*</b>, Jingde Fang, Xiangyang Chen, Zachary J. Smith, Kaiqin Chu</div>
-            <div class="pub-where">Frontiers in Physics, 10:894797, 2022</div>
-            <div class="pub-links">
-              <a href="https://doi.org/10.3389/fphy.2022.894797">DOI</a>
-              <details><summary>BibTeX</summary><pre>@article{shi2022asymmetrical,
+          <li class="card glow pub reveal" style="--h:40; --d:1">
+            <span class="venue">Front.&nbsp;Phys.</span>
+            <div>
+              <div class="pub-title"><a href="https://doi.org/10.3389/fphy.2022.894797">Asymmetrical Illumination Enables Lipid Droplets Segmentation in <i>Caenorhabditis elegans</i> Using Epi-Illumination Dark Field Microscopy</a></div>
+              <div class="pub-authors">Ruijie Shi*, <b>Yu Sun*</b>, Jingde Fang, Xiangyang Chen, Zachary J. Smith, Kaiqin Chu</div>
+              <div class="pub-where">Frontiers in Physics, 10:894797, 2022</div>
+              <div class="pub-links">
+                <a href="https://doi.org/10.3389/fphy.2022.894797">DOI</a>
+                <details><summary>BibTeX</summary><pre>@article{shi2022asymmetrical,
   title   = {Asymmetrical Illumination Enables Lipid Droplets Segmentation in
              {Caenorhabditis elegans} Using Epi-Illumination Dark Field Microscopy},
   author  = {Shi, Ruijie and Sun, Yu and Fang, Jingde and Chen, Xiangyang and
@@ -410,30 +694,31 @@
   year    = {2022},
   doi     = {10.3389/fphy.2022.894797}
 }</pre></details>
+              </div>
             </div>
-          </div>
-        </li>
-      </ul>
-      <p class="footnote">* Equal contribution.</p>
+          </li>
+        </ul>
+        <p class="footnote">* Equal contribution.</p>
+      </div>
     </section>
 
     <!-- ===================== AWARDS & SERVICE ===================== -->
     <section class="two-col">
-      <div id="awards">
-        <h2>Awards</h2>
+      <div class="card glow box reveal" id="awards">
+        <h2 class="sec-title"><span class="chip"><svg class="icon stroke"><use href="#i-award"/></svg></span>Awards</h2>
         <ul class="dated short">
-          <li><span class="year">2025</span><span>Student Travel Grant, ACM SIGMETRICS '25</span></li>
-          <li><span class="year">2024</span><span>Student Volunteer Travel Grant, SC '24</span></li>
-          <li><span class="year">2024</span><span>Student Travel Grant, MUG '24</span></li>
+          <li><span class="year">2025</span><span>Student Travel Grant, ACM SIGMETRICS&nbsp;'25</span></li>
+          <li><span class="year">2024</span><span>Student Volunteer Travel Grant, SC&nbsp;'24</span></li>
+          <li><span class="year">2024</span><span>Student Travel Grant, MUG&nbsp;'24</span></li>
         </ul>
       </div>
-      <div id="service">
-        <h2>Service</h2>
-        <ul class="dated short">
-          <li><span class="year">2026</span><span>Shadow PC Member, SIGMETRICS '26</span></li>
-          <li><span class="year">2025</span><span>Artifact Evaluation Committee, PPoPP '26</span></li>
-          <li><span class="year">2025</span><span>PC Member, DSN '25 Artifact Track</span></li>
-          <li><span class="year">2025</span><span>Journal Reviewer, ACM <i>Performance Evaluation</i></span></li>
+      <div class="card glow box reveal" id="service" style="--d:1">
+        <h2 class="sec-title"><span class="chip"><svg class="icon stroke"><use href="#i-users"/></svg></span>Service</h2>
+        <ul class="roles">
+          <li><b>Artifact Evaluation Committee</b>ASPLOS&nbsp;'27, PPoPP&nbsp;'26</li>
+          <li><b>Artifact Track PC</b>DSN&nbsp;'25</li>
+          <li><b>Shadow PC</b>SIGMETRICS&nbsp;'26</li>
+          <li><b>Journal Reviewer</b><i>Performance Evaluation</i><br><i>ENGINEERING Information Technology &amp; Electronic Engineering</i></li>
         </ul>
       </div>
     </section>
@@ -442,21 +727,152 @@
 
   <footer>
     <div class="wrap">
-      <div>&copy; <span id="year">2026</span> Yu Sun &middot; Last updated <span id="updated">December 2026</span></div>
+      <div>
+        <div>&copy; <span id="year">2026</span> Yu Sun &middot; Last updated <span id="updated">December 2026</span></div>
+        <div class="foot-links">
+          <a href="https://scholar.google.com/citations?user=2h1_I5IAAAAJ&amp;hl=en" aria-label="Google Scholar"><svg class="icon"><use href="#i-scholar"/></svg></a>
+          <a href="https://github.com/pipijing13" aria-label="GitHub"><svg class="icon"><use href="#i-github"/></svg></a>
+          <a href="https://www.linkedin.com/in/yu-sun-58a423257/" aria-label="LinkedIn"><svg class="icon"><use href="#i-linkedin"/></svg></a>
+          <a href="CV.pdf" aria-label="CV"><svg class="icon stroke"><use href="#i-cv"/></svg></a>
+        </div>
+      </div>
       <div class="visitor-map" aria-label="Visitor map">
         <script type="text/javascript" id="clustrmaps" src="//clustrmaps.com/map_v2.js?d=CnTZjd-0w_vJ6mI8sGTMGBKvqKgCVK7ueYkXK31GZJc&cl=ffffff&w=a"></script>
       </div>
     </div>
   </footer>
 
+  <button class="to-top" id="to-top" type="button" aria-label="Back to top"><svg class="icon stroke"><use href="#i-up"/></svg></button>
+  <div class="toast" id="toast" role="status" aria-live="polite">Email address copied</div>
+
   <script>
-    // Fill in the year and the "last updated" date automatically.
-    document.getElementById('year').textContent = new Date().getFullYear();
-    var lm = new Date(document.lastModified);
-    if (!isNaN(lm)) {
-      document.getElementById('updated').textContent =
-        lm.toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
-    }
+    (function () {
+      var root = document.documentElement;
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // ---- light / dark switch (remembered in this browser) ----
+      document.getElementById('theme-btn').addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+      });
+      try {
+        if (!localStorage.getItem('theme') && window.matchMedia) {
+          matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+            root.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+          });
+        }
+      } catch (e) {}
+
+      // ---- reading progress, back-to-top button, nav highlight ----
+      var bar = document.getElementById('bar'), toTop = document.getElementById('to-top');
+      var links = [].slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
+      var targets = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+      function onScroll() {
+        var max = root.scrollHeight - innerHeight;
+        bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(scrollY / max, 1) : 0) + ')';
+        toTop.classList.toggle('show', scrollY > 600);
+        var y = scrollY + 110, best = -Infinity;
+        var tops = targets.map(function (t) { return t ? t.getBoundingClientRect().top + scrollY : Infinity; });
+        tops.forEach(function (t) { if (t <= y && t > best) best = t; });
+        if (innerHeight + scrollY >= root.scrollHeight - 4) best = Math.max.apply(null, tops.filter(isFinite));
+        links.forEach(function (a, i) { a.classList.toggle('active', Math.abs(tops[i] - best) < 4); });
+      }
+      addEventListener('scroll', onScroll, { passive: true });
+      addEventListener('resize', onScroll);
+      onScroll();
+      toTop.addEventListener('click', function () { scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
+
+      // ---- fade content in as it scrolls into view; count numbers up ----
+      function countUp(el) {
+        var to = parseFloat(el.dataset.to), dec = +(el.dataset.dec || 0);
+        var pre = el.dataset.prefix || '', suf = el.dataset.suffix || '';
+        if (reduce) { el.textContent = pre + to.toFixed(dec) + suf; return; }
+        var t0 = null, dur = 1400;
+        function step(t) {
+          if (!t0) t0 = t;
+          var p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+          el.textContent = pre + (to * e).toFixed(dec) + suf;
+          if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+      var revealEls = [].slice.call(document.querySelectorAll('.reveal'));
+      if ('IntersectionObserver' in window && !reduce) {
+        document.querySelectorAll('.count').forEach(function (el) {
+          el.textContent = (el.dataset.prefix || '') + (0).toFixed(+(el.dataset.dec || 0)) + (el.dataset.suffix || '');
+        });
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (!en.isIntersecting) return;
+            var el = en.target;
+            el.classList.add('in');
+            el.querySelectorAll('.count').forEach(countUp);
+            setTimeout(function () { el.classList.add('done'); }, 1100);   // switch to quick hover transitions
+            io.unobserve(en.target);
+          });
+        }, { rootMargin: '0px 0px -8% 0px' });
+        revealEls.forEach(function (el) { io.observe(el); });
+      } else {
+        revealEls.forEach(function (el) { el.classList.add('in', 'done'); });
+      }
+
+      // ---- rotating words in the tagline ----
+      var rot = document.querySelector('.rotator');
+      if (rot && !reduce) {
+        var words = rot.dataset.words.split('|'), k = 0;
+        setInterval(function () {
+          rot.classList.add('out');
+          setTimeout(function () { k = (k + 1) % words.length; rot.textContent = words[k]; rot.classList.remove('out'); }, 350);
+        }, 2800);
+      }
+
+      // ---- soft light that follows the mouse on cards ----
+      document.querySelectorAll('.glow').forEach(function (el) {
+        el.addEventListener('pointermove', function (e) {
+          var r = el.getBoundingClientRect();
+          el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        });
+      });
+
+      // ---- publication filter ----
+      var tabs = document.querySelectorAll('.filter button'), groups = document.querySelectorAll('.pub-group');
+      tabs.forEach(function (b) {
+        b.addEventListener('click', function () {
+          tabs.forEach(function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+          groups.forEach(function (g) {
+            var show = b.dataset.f === 'all' || g.dataset.group === b.dataset.f;
+            g.hidden = !show;
+            if (show) g.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in', 'done'); });
+          });
+          onScroll();
+        });
+      });
+
+      // ---- click the email button to copy the address ----
+      var mail = document.getElementById('email'), toast = document.getElementById('toast');
+      mail.addEventListener('click', function () {
+        var addr = mail.dataset.u + '@' + mail.dataset.d;
+        function done() {
+          toast.classList.add('show');
+          clearTimeout(toast._t);
+          toast._t = setTimeout(function () { toast.classList.remove('show'); }, 1800);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(addr).then(done, function () { location.href = 'mailto:' + addr; });
+        } else {
+          location.href = 'mailto:' + addr;
+        }
+      });
+
+      // ---- year and "last updated" date ----
+      document.getElementById('year').textContent = new Date().getFullYear();
+      var lm = new Date(document.lastModified);
+      if (!isNaN(lm)) {
+        document.getElementById('updated').textContent = lm.toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
+      }
+    })();
   </script>
 </body>
 </html>
