@@ -163,6 +163,9 @@
     .bio a { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent); text-underline-offset: 3px; }
     .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 0; padding: 0; list-style: none; }
     .tags li { font-size: .85rem; font-weight: 500; padding: 4px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+    .seeking { margin: 20px 0 0; padding: 14px 18px; border-radius: 12px; background: var(--gold-soft); border-left: 4px solid var(--gold); }
+    .seeking p { margin: 0; }
+    .seeking strong { color: var(--accent); }
 
     /* ---- Cards (shared) ---- */
     .card {
@@ -359,6 +362,11 @@
         <li>Fault Tolerance</li>
         <li>Large Language Models</li>
       </ul>
+      <aside class="seeking" aria-label="Internship search">
+        <p><strong>Open to 2027 internships, research or engineering.</strong>
+          I am interested in LLM inference systems, AI infrastructure reliability, and ML security.
+          Feel free to reach out at ysun23 [at] gmu.edu or see my <a href="CV.pdf">CV</a>.</p>
+      </aside>
     </section>
 
     <!-- ===================== NEWS (newest first) ===================== -->
@@ -577,13 +585,6 @@
 
 
   </main>
-
-  <!-- Visitor map (MapMyVisitors; replaced ClustrMaps, whose domain stopped working in 2026) -->
-  <div class="wrap">
-    <div style="width: 400px; max-width: 100%;">
-    <script type="text/javascript" id="mapmyvisitors" src="//mapmyvisitors.com/map.js?d=2Bifze7S73FS-iaTDUGGfkjR6qX_iST5ZuE7bwAGyIU&cl=ffffff&w=a"></script>
-    </div>
-  </div>
 
   <footer>
     <div class="wrap">
